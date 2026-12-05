@@ -255,6 +255,14 @@ header ul li a {
     font-size: 10px;
     display: grid;
     place-items: center;
+    gap: 4px;
+    text-align: center;
+}
+
+.foot a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 
 /* ///Ministry of Misconduct/// */
@@ -1000,27 +1008,8 @@ body.lab-locked {
     :root { --cs-pad: 20px; }
 }
 
-/* PERFORATION — the tear line under the navbar, on every sheet.
-   A row of punched holes (desk white showing through, a faint shadow on each hole's top lip)
-   ending in two half-round notches bitten out of the sheet's edges, like a tear-off stub. */
 #site-header {
-    position: relative;
     padding-bottom: 26px;
-}
-
-#site-header::after {
-    content: "";
-    position: absolute;
-    left: calc(-1 * var(--cs-pad));
-    right: calc(-1 * var(--cs-pad));
-    bottom: 0;
-    height: 12px;
-    pointer-events: none;
-    background:
-        radial-gradient(circle at 0 50%, #fff 5px, rgba(45, 40, 34, .16) 5.5px, transparent 6.5px) left center / 12px 12px no-repeat,
-        radial-gradient(circle at 100% 50%, #fff 5px, rgba(45, 40, 34, .16) 5.5px, transparent 6.5px) right center / 12px 12px no-repeat,
-        radial-gradient(circle at 50% 55%, #fff 1.4px, transparent 1.9px) center / 8px 12px space no-repeat,
-        radial-gradient(circle at 50% 42%, rgba(45, 40, 34, .28) 1.5px, transparent 2px) center / 8px 12px space no-repeat;
 }
 
 /* title block: 1 title (big, bold) / 2 tags (medium, grey) / 3 date + credits (small, grey)
@@ -1836,4 +1825,29 @@ body { text-transform: lowercase; }
 
 @media (max-width: 480px) {
     .lx-reader-open { display: none; }   /* one clear way out on small screens */
+}
+
+/* PAGE NUMBERS — home page sheets, 01 02 03...
+   counted automatically, at the bottom right of each sheet */
+body { counter-reset: sheet; }
+
+.paper,
+.project-card {
+    position: relative;
+    counter-increment: sheet;
+}
+
+.paper::after,
+.project-card::after {
+    content: counter(sheet, decimal-leading-zero);
+    content: counter(sheet, decimal-leading-zero) / "";   /* decorative: skipped by screen readers */
+    position: absolute;
+    right: 20px;
+    bottom: 16px;
+    font-family: var(--font-type);
+    font-size: 10px;
+    line-height: 1;
+    color: var(--ink-meta);
+    opacity: .5;
+    pointer-events: none;
 }
