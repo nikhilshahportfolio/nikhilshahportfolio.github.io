@@ -2561,7 +2561,8 @@ body { counter-reset: sheet; }
     text-wrap: pretty;   /* fill the line; balance left headlines half-width */
 }
 .cs-typed .cs-row > p.cs-sub,
-.cs-typed .cs-split-text > p.cs-sub {
+.cs-typed .cs-split-text > p.cs-sub,
+.cs-typed .lc-bookmark-group > p.cs-sub {
     margin: 36px 0 10px;
     font-family: "Courier Prime", var(--font-type);
     font-size: 17px;
@@ -2587,7 +2588,8 @@ body { counter-reset: sheet; }
 @media (max-width: 600px) {
     .cs-typed .cs-row > p.cs-lead { font-size: 18px; }
     .cs-typed .cs-row > p.cs-sub,
-    .cs-typed .cs-split-text > p.cs-sub { font-size: 16px; }
+    .cs-typed .cs-split-text > p.cs-sub,
+    .cs-typed .lc-bookmark-group > p.cs-sub { font-size: 16px; }
 }
 
 /* ── pou-ras: user journey as a two-lane flow (inline svg). you = filled ink, machine = outlined grey ── */
@@ -2971,6 +2973,21 @@ body { counter-reset: sheet; }
 /* website shots */
 .cs-lc .lc-shot { max-width: 760px; margin: 0 auto; border: 1px solid var(--ink); }
 .cs-lc .lc-shots > img { border: 1px solid var(--ink); }
+/* bookmark: outside the sheet, on the desk to the right, level with its text.
+   narrower screens have no desk to spare, so it drops back into the column. */
+.cs-lc .lc-bookmark { display: block; width: 100%; height: auto; border: 1px solid var(--ink); background: #fff; }
+.cs-lc .lc-bookmark-fig { max-width: 220px; margin: 14px auto 18px; }
+@media (min-width: 1200px) {
+    .cs-lc .lc-bookmark-group { position: relative; }
+    .cs-lc .lc-bookmark-fig {
+        position: absolute;
+        top: 0;
+        left: calc(100% + var(--cs-pad) + 32px);
+        width: min(200px, calc((100vw - 800px) / 2 - 64px));
+        max-width: none;
+        margin: 0;
+    }
+}
 .cs-lc .lc-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .cs-lc .lc-plans img { display: block; width: 100%; height: auto; border: 1px solid var(--ink); background: #fff; }
 .cs-lc .viz-rack.lc-rack { max-width: none; font-size: 18px; gap: 4px; }
