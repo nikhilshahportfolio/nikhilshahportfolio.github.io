@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link href="Styles/style.css" rel="stylesheet" />
+  <script src="Fn.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="description" content="Navigating the learning commons: a wayfinding and web redesign to make a university library work for first-time visitors. Case study by Nikhil Shah.">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>navigating the learning commons — nikhil shah</title>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="nikhil shah">
+  <meta property="og:title" content="navigating the learning commons — nikhil shah">
+  <meta property="og:description" content="Navigating the learning commons: a wayfinding and web redesign to make a university library work for first-time visitors. Case study by Nikhil Shah.">
+  <meta property="og:url" content="https://nikhilshahportfolio.github.io/LearningCommons.html">
+  <meta property="og:image" content="https://nikhilshahportfolio.github.io/Images/learning%20commons/lc-cover.jpg">
+  <meta property="og:image:width" content="1985">
+  <meta property="og:image:height" content="849">
+  <meta property="og:image:alt" content="the new learning commons floor plan: colour-zoned areas with arrows showing the way through">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,400..700;1,400..700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet"></noscript>
+</head>
+
+<body>
+  <section class="project-card-casestudy cs cs-typed cs-lc">
+    <div id="site-header"></div>
+    <div class="cs-meta has-note">
+      <h3 class="cs-title">navigating the learning commons</h3>
+      <p class="cs-tagline">making our university library more access and inclusive to people.</p>
+      <dl class="cs-facts">
+        <dt>type</dt><dd>ux research · service + wayfinding + web redesign</dd>
+        <dt>format</dt><dd>10-day ux design sprint</dd>
+        <dt>role</dt><dd>floor navigation, shelf navigation, research</dd>
+        <dt>team</dt><dd>nikhil shah, janvi beherani, priyanshi aghera, vaishnavi venkatesh, yadhukrishnan mukundan</dd>
+        <dt>time</dt><dd>november 2025</dd>
+        <dt>tools</dt><dd>figma, adobe suite, notebook</dd>
+      </dl>
+      <aside class="cs-note">
+        <p><b>what:</b> a wayfinding and website redesign for our university library. <b>why:</b> first-time visitors couldn't find a book without asking the librarian. <b>how:</b> one rack + cell address, shared by the shelves, the signs and the website.</p>
+      </aside>
+    </div>
+
+    <section class="cs-row" id="problem" data-nav="problem">
+      <h4 class="cs-head"><span class="cs-stamp">[problem]</span></h4>
+      <p class="cs-lead"><b>people find it difficult to navigate the  learning-commons especially visitors </b></p>
+
+      <figure class="fig">
+        <img src="Images/learning%20commons/cover%20photo.webp" class="cs-cover" width="1280" height="960" decoding="async"
+          alt="rows of wooden book racks in the learning commons, each marked only with a small rack number on top">
+      </figure>
+
+      <p>the learning commons at anant lacked clear labelling, accessibility and communication. people found it hard to understand, reach and move through its resources, on the shelves and on the website.</p>
+
+      <p>we needed one navigation experience, clear and easy to use, that gave every user the same access and made the library a place where everyone feels supported.</p>
+
+      <p class="cs-box">how might we give the learning commons one way to find things, on the shelf, on the signs and online, that a first-time visitor understands without asking the librarian?</p>
+    </section>
+
+    <section class="cs-row" id="research" data-nav="research">
+      <h4 class="cs-head"><span class="cs-stamp">[research]</span></h4>
+      <p class="cs-lead"><b>we mapped every user, timed people finding books, and studied the existing system.</b></p>
+
+      <figure class="fig">
+        <p class="viz-title">44 conversations, tests and responses in 10 days.</p>
+        <div class="viz-stats" role="img" aria-label="research tools. interviews: 15, with students, faculty, staff and a teaching assistant. usability tests: 8, with students and faculty. questionnaire: 21, with students.">
+          <div><b>15</b><span>interviews</span><small>students · faculty · staff · a teaching assistant</small></div>
+          <div><b>8</b><span>usability tests</span><small>students · faculty</small></div>
+          <div><b>21</b><span>questionnaire</span><small>students</small></div>
+        </div>
+      </figure>
+
+      <p class="cs-sub">stakeholders</p>
+
+      <figure class="fig">
+        <svg class="viz-onion" viewBox="0 0 920 500" role="img" aria-label="stakeholder onion, from the centre out. primary users: students, faculty, visiting faculty, college management. support users: library staff, it and technical staff, cleaning and repair staff. extended users: parents, alumni, visitors, guest lecturers. decision makers: administration, finance, external publishers, lecture organisers.">
+          <circle class="o4" cx="450" cy="250" r="218"/>
+          <circle class="o3" cx="450" cy="250" r="180"/>
+          <circle class="o2" cx="450" cy="250" r="142"/>
+          <circle class="o1" cx="450" cy="250" r="104"/>
+          <circle class="o0" cx="450" cy="250" r="66"/>
+          <text class="o-centre" x="450" y="244">users and</text>
+          <text class="o-centre" x="450" y="266">stakeholders</text>
+
+          <polyline class="o-lead" points="510,190 510,72 670,72"/>
+          <circle class="o-dot" cx="510" cy="190" r="7"/>
+          <text class="o-lab" x="680" y="38">students</text>
+          <text class="o-lab" x="680" y="64">faculty</text>
+          <text class="o-lab" x="680" y="90">visiting faculty</text>
+          <text class="o-lab" x="680" y="116">college management</text>
+
+          <polyline class="o-lead" points="570,277 690,277"/>
+          <circle class="o-dot" cx="570" cy="277" r="7"/>
+          <text class="o-lab" x="700" y="256">library staff</text>
+          <text class="o-lab" x="700" y="282">it / technical staff</text>
+          <text class="o-lab" x="700" y="308">cleaning / repair staff</text>
+
+          <polyline class="o-lead" points="300,192 300,100 230,100"/>
+          <circle class="o-dot" cx="300" cy="192" r="7"/>
+          <text class="o-lab is-end" x="220" y="66">parents</text>
+          <text class="o-lab is-end" x="220" y="92">alumni</text>
+          <text class="o-lab is-end" x="220" y="118">visitors</text>
+          <text class="o-lab is-end" x="220" y="144">guest lecturers</text>
+
+          <polyline class="o-lead" points="320,400 320,440 230,440"/>
+          <circle class="o-dot" cx="320" cy="400" r="7"/>
+          <text class="o-lab is-end" x="220" y="406">administration</text>
+          <text class="o-lab is-end" x="220" y="432">finance</text>
+          <text class="o-lab is-end" x="220" y="458">external publishers</text>
+          <text class="o-lab is-end" x="220" y="484">lecture organisers</text>
+
+          <g class="o-key">
+            <circle class="o1" cx="700" cy="392" r="8"/><text x="716" y="397">primary users</text>
+            <circle class="o2" cx="700" cy="420" r="8"/><text x="716" y="425">support users</text>
+            <circle class="o3" cx="700" cy="448" r="8"/><text x="716" y="453">extended users</text>
+            <circle class="o4" cx="700" cy="476" r="8"/><text x="716" y="481">decision makers</text>
+          </g>
+        </svg>
+        <dl class="viz-cols is-4 is-rings" aria-label="stakeholders from the centre out. primary users: students, faculty, visiting faculty, management. support users: library staff, it staff, cleaning staff. extended users: parents, alumni, visitors, guest lecturers. decision makers: admin, finance, publishers, lecture organisers.">
+          <div class="r1"><dt><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8"/><circle cx="9" cy="9" r="5.5"/><circle cx="9" cy="9" r="3" class="on"/></svg>primary users</dt><dd>students</dd><dd>faculty</dd><dd>visiting faculty</dd><dd>management</dd></div>
+          <div class="r2"><dt><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8"/><circle cx="9" cy="9" r="5.5" class="on"/><circle cx="9" cy="9" r="3"/></svg>support users</dt><dd>library staff</dd><dd>it staff</dd><dd>cleaning staff</dd></div>
+          <div class="r3"><dt><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" class="on"/><circle cx="9" cy="9" r="5.5"/><circle cx="9" cy="9" r="3"/></svg>extended users</dt><dd>parents</dd><dd>alumni</dd><dd>visitors</dd><dd>guest lecturers</dd></div>
+          <div class="r4"><dt>decision makers</dt><dd>admin</dd><dd>finance</dd><dd>publishers</dd><dd>lecture organisers</dd></div>
+        </dl>
+      </figure>
+
+      <p class="cs-sub">user study</p>
+
+      <figure class="fig">
+        <p class="viz-title">what people want from the learning commons, and what gets in the way.</p>
+        <dl class="viz-cols is-stack is-bullets" aria-label="user study. goals: find books online and on the shelf, use modern tools like audiobooks, work together without distraction, move through the space and website easily, chill. pain points: uncomfortable furniture, no separation so lots of distraction, gaps in the collection, a website with too much text, signs placed where people miss them. motivation: a comfortable quiet spot, finding the right book or film fast, a space for both group work and reading alone, a website that guides them. opportunities: rework the furniture layout, a cleaner website with visuals and filters, audiobooks, films and digital archives, students also borrowed suggestions, group pods with acoustic privacy.">
+          <div><dt>goals</dt><dd>find books online and on the shelf</dd><dd>use modern tools: audiobooks, digital media</dd><dd>work together without distraction</dd><dd>move through the space and the website easily</dd><dd>chill</dd></div>
+          <div><dt>pain points</dt><dd>furniture that is uncomfortable to sit on</dd><dd>no separation, so lots of distraction</dd><dd>gaps: audiobooks, films, the collection</dd><dd>a website with too much text</dd><dd>few signs, placed where people miss them</dd></div>
+          <div><dt>motivation</dt><dd>a comfortable, quiet spot to focus</dd><dd>the right book or film, fast</dd><dd>room for group work and for reading alone</dd><dd>a website that guides them</dd></div>
+          <div><dt>opportunities</dt><dd>rework the furniture layout for comfort and separation</dd><dd>a cleaner website with visuals and filters</dd><dd>audiobooks, films, digital archives</dd><dd>"students also borrowed…" on the website</dd><dd>group pods with acoustic privacy</dd></div>
+        </dl>
+        <figcaption>from our interviews and usability tests.</figcaption>
+      </figure>
+
+      <figure class="fig">
+        <p class="viz-title">7 of 12 people took 5 to 15 minutes to find a book.</p>
+        <div class="viz-bars is-wide" role="img" aria-label="how long it takes to find a book. about 2 minutes: 3 people. about 5 minutes: 2 people. 5 to 15 minutes: 7 people.">
+          <span class="viz-label">~2 min</span>
+          <div class="viz-track">
+            <span class="viz-bar is-alone" style="width: 30%"></span>
+            <span class="viz-val" style="left: 30%">3</span>
+          </div>
+          <span class="viz-label">~5 min</span>
+          <div class="viz-track">
+            <span class="viz-bar is-alone" style="width: 20%"></span>
+            <span class="viz-val" style="left: 20%">2</span>
+          </div>
+          <span class="viz-label">5–15 min</span>
+          <div class="viz-track">
+            <span class="viz-bar is-help" style="width: 70%"></span>
+            <span class="viz-val" style="left: 70%">7</span>
+          </div>
+          <div class="viz-scale viz-scale-num" aria-hidden="true">
+            <span>0</span><span>2</span><span>4</span><span>6</span><span><span>8</span><span>10</span></span>
+          </div>
+        </div>
+        <figcaption>"how long does it take you to find a book?" source: our questionnaire.</figcaption>
+      </figure>
+
+      <figure class="fig">
+        <p class="viz-title">most people come to the library, but few take a book home.</p>
+        <div class="viz-bars is-wide" role="img" aria-label="books issued per day. none: 8 people. one: 4. two: 1. three: 1. four: 1.">
+          <span class="viz-label">0 books</span>
+          <div class="viz-track">
+            <span class="viz-bar is-help" style="width: 80%"></span>
+            <span class="viz-val" style="left: 80%">8</span>
+          </div>
+          <span class="viz-label">1 book</span>
+          <div class="viz-track">
+            <span class="viz-bar is-alone" style="width: 40%"></span>
+            <span class="viz-val" style="left: 40%">4</span>
+          </div>
+          <span class="viz-label">2 books</span>
+          <div class="viz-track">
+            <span class="viz-bar is-alone" style="width: 10%"></span>
+            <span class="viz-val" style="left: 10%">1</span>
+          </div>
+          <span class="viz-label">3 books</span>
+          <div class="viz-track">
+            <span class="viz-bar is-alone" style="width: 10%"></span>
+            <span class="viz-val" style="left: 10%">1</span>
+          </div>
+          <span class="viz-label">4 books</span>
+          <div class="viz-track">
+            <span class="viz-bar is-alone" style="width: 10%"></span>
+            <span class="viz-val" style="left: 10%">1</span>
+          </div>
+          <div class="viz-scale viz-scale-num" aria-hidden="true">
+            <span>0</span><span>2</span><span>4</span><span>6</span><span><span>8</span><span>10</span></span>
+          </div>
+        </div>
+        <figcaption>books issued per day, 15 people. most spend 0–2 hours a day in the learning commons. source: our questionnaire.</figcaption>
+      </figure>
+
+      <figure class="fig">
+        <p class="viz-title">to find a book, most people ask the librarian. 1 in 4 just leave.</p>
+        <div class="viz-pie" role="img" aria-label="how do you find the book you want? ask the librarian: 8 of 19, 42%. find it on the website: 5, 26%. leave: 5, 26%. ask friends: 1, 5%.">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <g transform="rotate(-90 100 100)">
+              <circle cx="100" cy="100" r="73" style="stroke: var(--lc-orange)" stroke-dasharray="191.1 458.7" stroke-dashoffset="0.0"/>
+              <circle cx="100" cy="100" r="73" style="stroke: var(--lc-blue)" stroke-dasharray="118.7 458.7" stroke-dashoffset="-193.1"/>
+              <circle cx="100" cy="100" r="73" style="stroke: var(--lc-plum)" stroke-dasharray="118.7 458.7" stroke-dashoffset="-313.8"/>
+              <circle cx="100" cy="100" r="73" style="stroke: var(--lc-grey)" stroke-dasharray="22.1 458.7" stroke-dashoffset="-434.5"/>
+            </g>
+            <text class="viz-pie-big" x="100" y="102">42%</text>
+            <text class="viz-pie-small" x="100" y="122">ask the</text>
+            <text class="viz-pie-small" x="100" y="137">librarian</text>
+          </svg>
+          <ul class="viz-legend" aria-hidden="true">
+            <li class="is-lead"><i style="--c: var(--lc-orange)"></i><span>ask the librarian</span><b>42%</b></li>
+            <li><i style="--c: var(--lc-blue)"></i><span>the website</span><b>26%</b></li>
+            <li><i style="--c: var(--lc-plum)"></i><span>leave</span><b>26%</b></li>
+            <li><i style="--c: var(--lc-grey)"></i><span>ask friends</span><b>5%</b></li>
+          </ul>
+        </div>
+        <figcaption>"how do you find the book you want?" source: our survey, 19 responses, one answer each.</figcaption>
+      </figure>
+
+      <figure class="fig">
+        <p class="viz-title">people come to work first. reading comes second.</p>
+        <ul class="viz-key" aria-hidden="true">
+          <li><i style="--c: var(--lc-blue)"></i>to study</li>
+          <li><i style="--c: var(--lc-plum)"></i>to unwind</li>
+          <li><i style="--c: var(--lc-grey)"></i>other</li>
+        </ul>
+        <div class="viz-bars is-wide" role="img" aria-label="what do you go to the learning commons for? work: 79%. read or issue books: 68%. hang out: 53%. conversations: 47%. rest or sleep: 37%. sessions and workshops: 32%. other: 5%. 19 responses, more than one answer allowed.">
+          <span class="viz-label">work</span>
+          <div class="viz-track">
+            <span class="viz-bar is-study" style="width: 78.9%"></span>
+            <span class="viz-val" style="left: 78.9%">79%</span>
+          </div>
+          <span class="viz-label">read / issue books</span>
+          <div class="viz-track">
+            <span class="viz-bar is-study" style="width: 68.4%"></span>
+            <span class="viz-val" style="left: 68.4%">68%</span>
+          </div>
+          <span class="viz-label">hang out</span>
+          <div class="viz-track">
+            <span class="viz-bar is-unwind" style="width: 52.6%"></span>
+            <span class="viz-val" style="left: 52.6%">53%</span>
+          </div>
+          <span class="viz-label">conversations</span>
+          <div class="viz-track">
+            <span class="viz-bar is-unwind" style="width: 47.4%"></span>
+            <span class="viz-val" style="left: 47.4%">47%</span>
+          </div>
+          <span class="viz-label">rest / sleep</span>
+          <div class="viz-track">
+            <span class="viz-bar is-unwind" style="width: 36.8%"></span>
+            <span class="viz-val" style="left: 36.8%">37%</span>
+          </div>
+          <span class="viz-label">sessions</span>
+          <div class="viz-track">
+            <span class="viz-bar is-study" style="width: 31.6%"></span>
+            <span class="viz-val" style="left: 31.6%">32%</span>
+          </div>
+          <span class="viz-label">other</span>
+          <div class="viz-track">
+            <span class="viz-bar" style="width: 5.3%"></span>
+            <span class="viz-val" style="left: 5.3%">5%</span>
+          </div>
+          <div class="viz-scale viz-scale-num" aria-hidden="true">
+            <span>0%</span><span>20</span><span>40</span><span>60</span><span><span>80</span><span>100%</span></span>
+          </div>
+        </div>
+        <figcaption>"what do you go to the learning commons for?" source: our survey, 19 responses, more than one answer allowed, so the bars add up to more than 100%.</figcaption>
+      </figure>
+
+      <figure class="fig">
+        <p class="viz-title">almost half say the learning commons is for more than reading.</p>
+        <div class="lc-split" role="img" aria-label="is it okay to use the learning commons for things other than reading? yes: 47%. maybe: 32%. no: 21%.">
+          <span class="is-yes" style="flex-basis: 47%"><b>47%</b> yes</span>
+          <span class="is-maybe" style="flex-basis: 32%"><b>32%</b> maybe</span>
+          <span class="is-no" style="flex-basis: 21%"><b>21%</b> no</span>
+        </div>
+        <figcaption>"is it okay to use the learning commons for things other than reading?" source: our survey.</figcaption>
+      </figure>
+
+      <p>the space already does many jobs, so finding a book has to work for people who didn't come to read.</p>
+
+      <p class="cs-sub">timed task</p>
+
+      <p>we asked six people to look a book up on the website and then find it on the shelf. it took them between 1.5 and 7 minutes, and 4 of the 6 needed help.</p>
+
+      <figure class="fig">
+        <p class="viz-title">1.5 to 7 minutes to find one book.</p>
+        <ul class="viz-key" aria-hidden="true">
+          <li><i style="--c: var(--lc-orange)"></i>needed help</li>
+          <li><i style="--c: var(--lc-blue)"></i>found it alone</li>
+        </ul>
+        <div class="viz-bars is-wide" role="img" aria-label="time to find a book, in minutes. indian sculptures: 7:03, with help. urban planning: 4:33, with help. fiction: 4:00, alone. sound design: 3:00, with help. ancient art: 2:00, with help. architecture: 1:30, alone.">
+          <span class="viz-label">indian sculptures</span>
+          <div class="viz-track">
+            <span class="viz-bar is-help" style="width: 70.5%"></span>
+            <span class="viz-val" style="left: 70.5%">7:03<span class="lc-help"> · help</span></span>
+          </div>
+          <span class="viz-label">urban planning</span>
+          <div class="viz-track">
+            <span class="viz-bar is-help" style="width: 45.5%"></span>
+            <span class="viz-val" style="left: 45.5%">4:33<span class="lc-help"> · help</span></span>
+          </div>
+          <span class="viz-label">fiction</span>
+          <div class="viz-track">
+            <span class="viz-bar is-alone" style="width: 40%"></span>
+            <span class="viz-val" style="left: 40%">4:00</span>
+          </div>
+          <span class="viz-label">sound design</span>
+          <div class="viz-track">
+            <span class="viz-bar is-help" style="width: 30%"></span>
+            <span class="viz-val" style="left: 30%">3:00<span class="lc-help"> · help</span></span>
+          </div>
+          <span class="viz-label">ancient art</span>
+          <div class="viz-track">
+            <span class="viz-bar is-help" style="width: 20%"></span>
+            <span class="viz-val" style="left: 20%">2:00<span class="lc-help"> · help</span></span>
+          </div>
+          <span class="viz-label">architecture</span>
+          <div class="viz-track">
+            <span class="viz-bar is-alone" style="width: 15%"></span>
+            <span class="viz-val" style="left: 15%">1:30</span>
+          </div>
+          <div class="viz-scale viz-scale-num" aria-hidden="true">
+            <span>0 min</span><span>2</span><span>4</span><span>6</span><span><span>8</span><span>10</span></span>
+          </div>
+        </div>
+        <figcaption>one bar = one person, labelled by the book they looked for. source: our timed task, 6 people.</figcaption>
+      </figure>
+
+      <figure class="fig">
+        <div class="viz-pie is-small" role="img" aria-label="4 of 6 people needed help to find a book. 2 found it alone.">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <g transform="rotate(-90 100 100)">
+              <circle cx="100" cy="100" r="73" style="stroke: var(--lc-orange)" stroke-dasharray="73.4 458.7" stroke-dashoffset="0.0"/>
+              <circle cx="100" cy="100" r="73" style="stroke: var(--lc-orange)" stroke-dasharray="73.4 458.7" stroke-dashoffset="-76.4"/>
+              <circle cx="100" cy="100" r="73" style="stroke: var(--lc-orange)" stroke-dasharray="73.4 458.7" stroke-dashoffset="-152.9"/>
+              <circle cx="100" cy="100" r="73" style="stroke: var(--lc-orange)" stroke-dasharray="73.4 458.7" stroke-dashoffset="-229.3"/>
+              <circle cx="100" cy="100" r="73" style="stroke: var(--lc-blue)" stroke-dasharray="73.4 458.7" stroke-dashoffset="-305.8"/>
+              <circle cx="100" cy="100" r="73" style="stroke: var(--lc-blue)" stroke-dasharray="73.4 458.7" stroke-dashoffset="-382.2"/>
+            </g>
+            <text class="viz-pie-big" x="100" y="111">4/6</text>
+          </svg>
+          <p class="cs-mark">4 of 6 people needed help to find a book.</p>
+        </div>
+      </figure>
+
+      <p class="cs-sub">problems identified</p>
+
+      <ul class="cs-steps cs-box">
+        <li>navigation isn't understood on a first visit.</li>
+        <li>issuing a book feels intimidating.</li>
+        <li>the switches are hard to find.</li>
+        <li>workshops disturb everyone else.</li>
+        <li>every user ends up needing the librarian.</li>
+        <li>seating is chaotic.</li>
+      </ul>
+
+      <p>within the team, i took on navigation: how people move through the space, how they read the shelves, and how a book's address gets them from the website to the right cell. for that last part i came up with three possible solutions (see <a href="#ideate">ideate</a>).</p>
+
+      <figure class="fig">
+        <img src="Images/learning%20commons/old%20library%20layout.webp" class="cs-cover lc-map" width="562" height="317" loading="lazy" decoding="async"
+          alt="map of the learning commons today: entry, reception, periodicals and thesis, baggage and working area, lounge, working space, reading space, sessions space, cyber space and a closed entry">
+        <figcaption>the learning commons as it's laid out today.</figcaption>
+      </figure>
+
+      <p class="cs-sub">audit of the existing system</p>
+
+      <p>the codes mix dewey decimal numbers, author codes and rack numbers, with no hierarchy between them.</p>
+
+      <figure class="fig">
+        <div class="cs-media-pair">
+          <img src="Images/learning%20commons/old%20lc.webp" style="--ar: 0.662" width="457" height="690" loading="lazy" decoding="async"
+            alt="photos of the old shelf signs, annotated: not visible due to colour, poor font choice, inconsistent">
+          <img src="Images/learning%20commons/Asset%2011@3x-100.webp" style="--ar: 0.641" width="1434" height="2237" loading="lazy" decoding="async"
+            alt="the existing floor plan with its dimensions. red marks show racks pushed against the wall with no space to walk through, which breaks the navigation flow">
+        </div>
+        <figcaption>left: the shelf signs are hard to see because of their colour, use a poor font, and no two are alike. right: the existing floor plan. in red, racks with no gap to the wall, so you can't walk through and the flow breaks.</figcaption>
+      </figure>
+
+      <figure class="fig">
+        <img src="Images/learning%20commons/book%20mapping.webp" class="cs-cover" width="1599" height="899" loading="lazy" decoding="async"
+          alt="a book spine label reading 688.8, lia, 006263, annotated: the dewey decimal classification number, the first three letters of the author's surname, and the book number in the learning commons">
+        <figcaption>a real spine label: 688.8 / lia / 006263, which is the dewey decimal number, the first three letters of the author's surname, and the library's book number. three codes, same size, nothing to say where the shelf is.</figcaption>
+      </figure>
+
+      <figure class="fig">
+        <svg class="lc-annot is-wide" viewBox="0 0 1010 440" role="img" aria-label="the old website home page: a long row of menu links, a keyword search, then another row of links. annotated: confusing homepage with many options.">
+          <defs><marker id="lc-ah-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>
+          <image href="Images/learning%20commons/old%20web%201.webp" x="0" y="0" width="1010" height="320"/>
+          <rect class="a-frame" x="0" y="0" width="1010" height="320"/>
+          <line class="a-line" x1="330" y1="372" x2="240" y2="110" marker-end="url(#lc-ah-1)"/>
+          <line class="a-line" x1="680" y1="372" x2="780" y2="290" marker-end="url(#lc-ah-1)"/>
+          <text x="505" y="420" text-anchor="middle">confusing homepage with many options</text>
+        </svg>
+        <figcaption>the old home page.</figcaption>
+      </figure>
+
+      <figure class="fig">
+        <div class="lc-annot-pair is-stack">
+          <svg class="lc-annot" viewBox="0 0 720 760" role="img" aria-label="the old policy page: timings, two loan tables, overdue charges and library services, all in the same weight. annotated: hierarchy needed for important information, and confusion due to increased cognitive load.">
+            <defs><marker id="lc-ah-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>
+            <image href="Images/learning%20commons/old%20web%202.webp" x="326" y="4" width="390" height="752"/>
+            <rect class="a-frame" x="326" y="4" width="390" height="752"/>
+            <text x="10" y="140">hierarchy</text>
+            <text x="10" y="174">needed for</text>
+            <text x="10" y="208">important</text>
+            <text x="10" y="242">information</text>
+            <path class="a-brace" d="M318 14 H310 V352 H318"/>
+            <line class="a-line" x1="210" y1="183" x2="304" y2="183" marker-end="url(#lc-ah-2)"/>
+            <text x="10" y="570">confusion</text>
+            <text x="10" y="604">due to</text>
+            <text x="10" y="638">increased</text>
+            <text x="10" y="672">cognitive load</text>
+            <path class="a-brace" d="M318 500 H310 V745 H318"/>
+            <line class="a-line" x1="240" y1="614" x2="304" y2="614" marker-end="url(#lc-ah-2)"/>
+          </svg>
+          <svg class="lc-annot" viewBox="0 0 682 560" role="img" aria-label="the old catalogue page for a book: a long description, then a holdings table at the very bottom with the shelving location, rack-01, and the status, checked out. annotated: rack number, and checked in or out.">
+            <defs><marker id="lc-ah-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>
+            <image href="Images/learning%20commons/old%20web%203.webp" x="0" y="0" width="682" height="474"/>
+            <rect class="a-frame" x="0" y="0" width="682" height="474"/>
+            <rect class="a-hit" x="182" y="440" width="104" height="26"/>
+            <rect class="a-hit" x="444" y="440" width="70" height="26"/>
+            <line class="a-line" x1="214" y1="515" x2="214" y2="472" marker-end="url(#lc-ah-3)"/>
+            <line class="a-line" x1="480" y1="515" x2="480" y2="472" marker-end="url(#lc-ah-3)"/>
+            <text x="214" y="546" text-anchor="middle">rack no.</text>
+            <text x="480" y="546" text-anchor="middle">checked in / out</text>
+          </svg>
+        </div>
+        <figcaption>left: the policy page gives important rules the same weight as everything else. right: the catalogue shows a rack number and whether a book is in, but only at the bottom of a long page.</figcaption>
+      </figure>
+
+      <p class="cs-sub">the space today</p>
+
+      <figure class="fig">
+        <div class="cs-gallery">
+          <figure><img src="Images/learning%20commons/reception.webp" width="1280" height="960" loading="lazy" decoding="async" alt="the reception and information desk, with a self-check kiosk and a noticeboard beside it"><figcaption>reception</figcaption></figure>
+          <figure><img src="Images/learning%20commons/book%20issue%20machine%20near%20reception.webp" width="1280" height="960" loading="lazy" decoding="async" alt="the self-check book issue kiosk next to a noticeboard"><figcaption>self-check kiosk</figcaption></figure>
+          <figure><img src="Images/learning%20commons/noticeboard.webp" width="1280" height="960" loading="lazy" decoding="async" alt="a noticeboard crowded with news clippings, event posters and the circulation rules"><figcaption>noticeboard</figcaption></figure>
+          <figure><img src="Images/learning%20commons/rules%20and%20regulation.webp" width="1280" height="960" loading="lazy" decoding="async" alt="two printed rules posters taped to a pillar, next to a baggage counter sign"><figcaption>rules + baggage counter</figcaption></figure>
+          <figure><img src="Images/learning%20commons/corridor.webp" width="1280" height="960" loading="lazy" decoding="async" alt="a long yellow corridor lined with open shelves and soft seating"><figcaption>corridor</figcaption></figure>
+          <figure><img src="Images/learning%20commons/sitting%20area%20reception.webp" width="1280" height="960" loading="lazy" decoding="async" alt="open book racks and a curved sofa near the reception"><figcaption>reading area</figcaption></figure>
+          <figure><img src="Images/learning%20commons/work%20area.webp" width="1280" height="960" loading="lazy" decoding="async" alt="students working on low seats between book racks"><figcaption>work area</figcaption></figure>
+          <figure><img src="Images/learning%20commons/cubicle.webp" width="1280" height="960" loading="lazy" decoding="async" alt="students at a shared table covered in sheets and drawings, racks behind them"><figcaption>group table</figcaption></figure>
+          <figure><img src="Images/learning%20commons/computer%20station.webp" width="1280" height="960" loading="lazy" decoding="async" alt="a row of desktop computers on long white tables"><figcaption>computer station</figcaption></figure>
+          <figure><img src="Images/learning%20commons/seminar%20hall.webp" width="1280" height="960" loading="lazy" decoding="async" alt="a lounge with grey sofas and a presentation area, with small directional signs"><figcaption>presentation area</figcaption></figure>
+          <figure><img src="Images/learning%20commons/sofa.webp" width="1280" height="960" loading="lazy" decoding="async" alt="a student on a sofa by the glass wall looking out on the courtyard"><figcaption>lounge</figcaption></figure>
+          <figure><img src="Images/learning%20commons/switchboard.webp" width="1280" height="960" loading="lazy" decoding="async" alt="a pillar with three panels of power sockets beside the lounge"><figcaption>charging points</figcaption></figure>
+        </div>
+      </figure>
+
+      <p class="cs-sub">top insights</p>
+
+      <p>the shelves, the signs and the website each spoke a different language.</p>
+
+      <ul class="cs-steps cs-box is-key">
+        <li>labels are confusing on a first visit: the categories are unclear and badly labelled.</li>
+        <li>the website doesn't match the shelves, so the online search can't get you to the book.</li>
+        <li>a single-language system favours some users and leaves others out.</li>
+      </ul>
+    </section>
+
+    <section class="cs-row" id="define" data-nav="define">
+      <h4 class="cs-head"><span class="cs-stamp">[define]</span></h4>
+      <p class="cs-lead"><b>who we were designing for, and how they move through the library.</b></p>
+
+      <p class="cs-sub">personas</p>
+
+      <p>two people at opposite ends of the same space: one comes to hang out, one comes to think.</p>
+
+      <figure class="fig">
+        <dl class="viz-cols is-2 is-bullets lc-personas" aria-label="personas. rohit, 19, student: outgoing, uses the learning commons as a social lounge and rarely reads. wants comfortable seating and room for his group. intimidated by the staff and afraid of being shushed. doesn't know how to issue a book or find a category, but knows the best spots to hang out. sparsh singhania, 35, faculty in philosophy and interaction design: visits several times a week with a purpose. sees the library as a quiet sanctuary and a treasure hunt. uses digital and print books and asks the librarians directly for specialist material. noise from workshops is his main problem. needs a quiet, professional place to research, not a social hub.">
+          <div><dt>rohit · 19 · student</dt><dd class="lc-face"><img src="Images/learning%20commons/person%201%20img.webp" width="263" height="343" loading="lazy" decoding="async" alt="portrait of rohit"></dd><dd>outgoing. uses the learning commons as a social lounge and rarely reads.</dd><dd>wants comfortable seating and room for his group.</dd><dd>intimidated by the staff, afraid of being shushed.</dd><dd>doesn't know how to issue a book or find a category, but knows the best spots to hang out.</dd></div>
+          <div><dt>sparsh singhania · 35 · faculty</dt><dd class="lc-face"><img src="Images/learning%20commons/person%202%20img.webp" width="263" height="343" loading="lazy" decoding="async" alt="portrait of sparsh"></dd><dd>teaches philosophy and interaction design. visits several times a week, with a purpose.</dd><dd>sees the library as a quiet sanctuary and a treasure hunt. uses digital and print books.</dd><dd>asks the librarians directly for specialist material.</dd><dd>workshops are too noisy. he needs a quiet place to research, not a social hub.</dd></div>
+        </dl>
+      </figure>
+
+      <p class="cs-sub">user journey</p>
+
+      <figure class="fig">
+        <p class="viz-title">most roads end at the librarian's desk.</p>
+        <div class="lc-journey" role="img" aria-label="the user journey. people enter to read, issue a book, browse, work alone or together, attend a session, or chill. whoever wants a book looks on the shelf first. if they find it, they read or issue it. if not, they search the website. if that fails too, they ask the librarian.">
+          <div class="lc-enter">
+            <span class="lc-box">enters to</span>
+            <ul><li>read</li><li>issue a book</li><li>browse</li><li>work alone / together</li><li>attend a session</li><li>chill</li></ul>
+          </div>
+          <p class="lc-down">↓ wants a book</p>
+          <div class="lc-try"><span class="lc-box">looks on the shelf</span><span class="lc-yes">found it →</span><span class="lc-box is-end">reads / issues</span></div>
+          <p class="lc-down">↓ can't find it</p>
+          <div class="lc-try"><span class="lc-box">searches the website</span><span class="lc-yes">found it →</span><span class="lc-box is-end">reads / issues</span></div>
+          <p class="lc-down">↓ can't find it</p>
+          <div class="lc-try is-key"><span class="lc-box">asks the librarian</span><span class="lc-yes">→</span><span class="lc-box is-end">reads / issues</span></div>
+        </div>
+      </figure>
+
+      <p class="cs-sub">affinity map</p>
+
+      <p>we put every note from the interviews, the survey and the site analysis on one wall, then grouped them.</p>
+
+      <figure class="fig">
+        <dl class="viz-cols viz-affinity lc-affinity" aria-label="affinity map. book navigation: sections aren't clearly categorised; novels and comics are hard to find; the website search is confusing; without the website, searching feels blind; the qr code and web system aren't advertised; it only gets intuitive once you know it. frustrations: several reference numbers on one spine; thin books hide their stickers; too small, with no quiet zones; it has become a noisy hangout; being shushed; opening hours too short. wants: film and audio rentals; an art film collection or screening space; text-to-speech and translation; printed sources, for their authenticity. occasional users: only know the basic rules; learned them by word of mouth, no rules on display; fine with non-academic use; the furniture is comfortable and varied. ideas from users: make digital tools visible; simpler access to online papers; braille, audiobooks and tactile navigation.">
+          <div><dt>book navigation</dt><dd class="is-key">sections aren't clearly categorised</dd><dd class="is-key">novels and comics are hard to find</dd><dd class="is-key">the website search is confusing</dd><dd>without the website, searching feels "blind"</dd><dd>the qr code and web system aren't advertised</dd><dd>it only gets intuitive once you know it</dd></div>
+          <div><dt>frustrations</dt><dd class="is-key">several reference numbers on one spine</dd><dd class="is-key">thin books hide their stickers</dd><dd>too small, with no quiet zones</dd><dd>it has become a noisy hangout</dd><dd>being shushed by the librarian</dd><dd>opening hours too short (wish: 24/7)</dd></div>
+          <div><dt>wants</dt><dd>film and audio rentals</dd><dd>an art film collection or screening space</dd><dd>text-to-speech and translation</dd><dd>printed sources, for their authenticity</dd></div>
+          <div><dt>occasional users</dt><dd>only know the basic rules: return in 20 days, keep quiet</dd><dd class="is-key">learned by word of mouth: no rules on display</dd><dd>fine with non-academic use</dd><dd>the furniture is comfortable and varied</dd></div>
+          <div><dt>ideas from users</dt><dd class="is-key">make the digital tools visible</dd><dd>simpler access to online papers and databases</dd><dd>braille, audiobooks, tactile navigation</dd></div>
+        </dl>
+        <figcaption>highlighted: the notes our solution answers. source: our affinity wall in figjam.</figcaption>
+      </figure>
+
+      <p class="cs-sub">scope</p>
+
+      <p>we kept to what a navigation system can fix. the rest needs budget or policy decisions from the library, so we noted it and handed it on.</p>
+
+      <dl class="viz-cols is-2 is-bullets lc-scope" aria-label="scope. in: shelf navigation, rack and cell labels; space navigation, a zoned floor plan and bilingual signs; book finding online, a website that shows the rack and cell, a simpler home page, and rules given priority. out: furniture and seating, new resources like films and audiobooks, opening hours, noise and the workshop schedule.">
+        <div class="is-in"><dt>in scope</dt><dd>shelf navigation: rack + cell labels</dd><dd>space navigation: a zoned floor plan and bilingual signs</dd><dd>book finding online: the website shows the rack and cell</dd><dd>a simpler home page, with the rules up front</dd></div>
+        <div class="is-out"><dt>out of scope</dt><dd>furniture and seating</dd><dd>new resources: films, audiobooks</dd><dd>opening hours</dd><dd>noise and the workshop schedule</dd></div>
+      </dl>
+    </section>
+
+    <section class="cs-row" id="ideate" data-nav="ideate">
+      <h4 class="cs-head"><span class="cs-stamp">[ideate]</span></h4>
+      <p class="cs-lead"><b>three ways to give every book an address.</b></p>
+
+      <p>for book finding i sketched three systems. each one had to work on the shelf, on a sign and on the website.</p>
+
+      <figure class="fig">
+        <img src="Images/learning%20commons/Asset%206@3x-100.webp" class="cs-sketch" width="1465" height="482" loading="lazy" decoding="async"
+          alt="sketch of a rack as a cartesian grid, each cell addressed x1:y1, x2:y1 and so on">
+        <figcaption>1. a cartesian x/y grid. precise but complex: not everyone knows the system, and the origin moves when you switch sides of a rack. ruled out.</figcaption>
+      </figure>
+
+      <figure class="fig">
+        <img src="Images/learning%20commons/Asset%208@3x-100.webp" class="cs-sketch" width="1410" height="483" loading="lazy" decoding="async"
+          alt="sketch of rack 7 colour-coded by category: technology, religion, architecture, comics">
+        <figcaption>2. colour-coding by category. there are more categories than colours, it fails colourblind people, and it can't grow. ruled out.</figcaption>
+      </figure>
+
+      <figure class="fig">
+        <img src="Images/learning%20commons/Asset%209@3x-100.webp" class="cs-sketch" width="1477" height="1083" loading="lazy" decoding="async"
+          alt="sketch of rack 7 split into cells 7a to 7t. the design of everyday things is at rack 7, cell 7f. a second version numbers the cells column by column">
+        <figcaption>3. rack + cell. every rack gets a number and every cell a letter, so a book has one short address: rack 7, cell 7f. chosen.</figcaption>
+      </figure>
+    </section>
+
+    <section class="cs-row" id="solution" data-nav="solution">
+      <h4 class="cs-head"><span class="cs-stamp">[solution]</span></h4>
+      <p class="cs-lead"><b>a simple rack + cell system that works the same on the shelf, on signs and on the website.</b></p>
+
+      <p class="cs-sub">rack + cell</p>
+
+      <figure class="fig">
+          <p class="viz-title">rack 7: 20 cells, one address each.</p>
+          <div class="viz-rack lc-rack" role="img" aria-label="rack 7 as a grid of 20 cells, 7a to 7t, five across and four down. cell 7f, the first cell of the second row, is marked: that's where the design of everyday things is.">
+            <span>7a</span><span>7b</span><span>7c</span><span>7d</span><span>7e</span><span class="is-key">7f</span><span>7g</span><span>7h</span><span>7i</span><span>7j</span><span>7k</span><span>7l</span><span>7m</span><span>7n</span><span>7o</span><span>7p</span><span>7q</span><span>7r</span><span>7s</span><span>7t</span>
+          </div>
+          <figcaption><i>the design of everyday things</i> → rack 7, cell 7f.</figcaption>
+      </figure>
+
+      <p><i>for: labels are confusing on a first visit.</i></p>
+
+      <p>every rack gets a number and every cell a letter. <i>the design of everyday things</i> → rack 7, cell 7f.</p>
+
+      <p>it narrows the search to one box, makes that box easy to spot, and is modular, so the library can move things later without redoing the system.</p>
+
+      <figure class="fig">
+        <img src="Images/learning%20commons/Asset%2010@3x-100.webp" class="cs-sketch" width="1753" height="753" loading="lazy" decoding="async"
+          alt="the cell labels: a big 7f on top of the rack, and small 7f and 7g labels along the shelf edges">
+        <figcaption>the labels: the cell name big on top of the rack, and again on the shelf edge.</figcaption>
+      </figure>
+
+      <p class="cs-sub">floor plan</p>
+
+      <p>a colour-zoned floor plan, with arrows that show a clear way through: baggage counter, reception, sessions, thesis area, reading area with the stacks, and an audio space.</p>
+
+      <figure class="fig">
+        <div class="lc-plans">
+          <img src="Images/learning%20commons/Asset%2012@3x-100.webp" width="849" height="1985" loading="lazy" decoding="async"
+            alt="the new floor plan, colour-zoned: sessions space, audio space, reading area, lounge space, baggage counter, thesis area and reception">
+          <img src="Images/learning%20commons/Asset%2013@3x-100.webp" width="849" height="1985" loading="lazy" decoding="async"
+            alt="the same floor plan with arrows showing the way through, from the entrance past the baggage counter and reception to each zone">
+        </div>
+        <figcaption>left: the zones. right: the way through.</figcaption>
+      </figure>
+
+      <p class="cs-sub">signage</p>
+
+      <p><i>for: a single-language system leaves people out.</i></p>
+
+      <p>every sign is in english and hindi, with an icon and an arrow: baggage counter (सामान जमा काउंटर), reading area (पढ़ने की जगह), sessions (सत्र संचालन स्थल), audio space (ऑडियो सुनने की जगह), lounge (आराम स्थल), reception (सहायता केंद्र).</p>
+
+      <p class="cs-sub">website</p>
+
+      <p><i>for: the website doesn't match the shelves.</i></p>
+
+      <p>one search. the results show the rack and cell.</p>
+
+      <ul class="cs-steps">
+        <li>the home page puts what matters first: one search bar, by title, author or subject.</li>
+        <li>four tiles give quick access to everything else: navigating the books, facilities and services, rules and policies, purchase suggestions.</li>
+        <li>a cleaner menu: home, about, print and digital resources, ir@anant, facilities, contact.</li>
+        <li>the holdings table gets a new box no. column, so the catalogue speaks the same language as the shelf: rack 11 (d).</li>
+      </ul>
+
+      <figure class="fig">
+        <img src="Images/learning%20commons/image%2023.webp" class="cs-cover lc-shot" width="924" height="216" loading="lazy" decoding="async"
+          alt="the new search bar: search what book you're looking for">
+        <figcaption>one search bar, first thing on the page.</figcaption>
+      </figure>
+
+      <figure class="fig">
+        <div class="cs-media-pair lc-shots">
+          <img src="Images/learning%20commons/image%2022.webp" style="--ar: 0.828" width="620" height="749" loading="lazy" decoding="async"
+            alt="the new home page: search, new arrivals, upcoming events, and four tiles: navigating the books, facilities and services, rules and policies, give purchase suggestions">
+          <img src="Images/learning%20commons/image%2021.webp" style="--ar: 0.786" width="589" height="749" loading="lazy" decoding="async"
+            alt="the new book page, with the book's details and its holdings">
+        </div>
+        <figcaption>left: the new home page. right: a book page.</figcaption>
+      </figure>
+
+      <figure class="fig">
+        <img src="Images/learning%20commons/old%20web%204.webp" class="cs-cover lc-shot" width="1253" height="306" loading="lazy" decoding="async"
+          alt="the holdings table with a new box no. column reading rack 11(d) for each copy">
+        <figcaption>the holdings table, with the new box no. column: rack 11 (d).</figcaption>
+      </figure>
+
+      <figure class="fig">
+        <div class="cs-media-pair lc-shots">
+          <img src="Images/learning%20commons/image%2022-1.webp" style="--ar: 1.002" width="448" height="447" loading="lazy" decoding="async"
+            alt="the four home page tiles: navigating the books, facilities and services, rules and policies, give purchase suggestions">
+          <img src="Images/learning%20commons/image%2024.webp" style="--ar: 1.203" width="469" height="390" loading="lazy" decoding="async"
+            alt="the new menu: home, about, print and digital resources, ir@anant, facilities, contact">
+        </div>
+        <figcaption>left: the four tiles. right: the cleaner menu.</figcaption>
+      </figure>
+    </section>
+
+    <section class="cs-row" id="outcome" data-nav="outcome">
+      <h4 class="cs-head"><span class="cs-stamp">[outcome]</span></h4>
+      <p class="cs-lead"><b>a proposal that bridges the physical and digital library.</b></p>
+
+      <p>the library is shared by very different people. frequent users already find their way. these changes are for first-time and occasional visitors who don't yet know how the library works, where things are, or what the rules are.</p>
+
+      <p class="cs-sub">why it works</p>
+
+      <ul class="cs-steps cs-box is-key">
+        <li>clearer labels and signs mean people can understand the system and follow it.</li>
+        <li>signs in more than one language make the space open to more people.</li>
+        <li>a website that points to the shelf helps people get what they came for.</li>
+      </ul>
+
+      <p>by joining up the physical and the digital library and making information easy to follow, the learning commons can become a place where anyone, however often they come, can explore and learn with confidence.</p>
+    </section>
+
+    <section class="cs-row" id="reflection" data-nav="reflection">
+      <h4 class="cs-head"><span class="cs-stamp">[reflection]</span></h4>
+
+      <p>i learnt that a common space can look very useful and still leave people stuck. while designing, we have to think through every situation a user might be in.</p>
+
+      <p>next, i would love to make book finding interactive: search on the website, and it shows you the cubicle and the book right on the map.</p>
+    </section>
+
+    <nav class="cs-seq" aria-label="Case studies">
+      <a href="Pouras.html" class="project-button cs-seq-prev"><span class="link-arrow" aria-hidden="true">&lt; &lt;</span> Previous: Pou-ras</a>
+      <a href="Gharjohumpichechhodaaye.html" class="project-button cs-seq-next">Next: <i>Ghar jo hum piche chhod aaye</i> <span class="link-arrow" aria-hidden="true">&gt; &gt;</span></a>
+    </nav>
+
+  </section>
+
+  <footer class="foot">
+    <span>Designed and developed by Nikhil Shah</span>
+    <span>theme is inspired by the game <a href="https://papersplea.se/" target="_blank" rel="noopener">Papers, Please</a></span>
+  </footer>
+</body>
+
+</html>

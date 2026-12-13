@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git config *)",
+      "Bash(gh auth *)",
+      "Read(//home/nikhil/.ssh/**)",
+      "Read(//mnt/d/**)",
+      "mcp__plugin_figma_figma__whoami",
+      "mcp__plugin_figma_figma__create_session",
+      "mcp__plugin_figma_figma__get_figjam",
+      "mcp__plugin_figma_figma__use_figma"
+    ]
+  }
+}

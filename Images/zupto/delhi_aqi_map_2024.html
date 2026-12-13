@@ -31,6 +31,7 @@ body { font-family: 'Segoe UI', sans-serif; background: #fff; color: #111; heigh
 #opSlider { width: 60px; accent-color: #c0392b; cursor: pointer; }
 
 #map { flex: 1; }
+#header { display: none; }   /* portfolio embed: hide the title + controls panel */
 
 /* Store icon */
 .store-icon {
@@ -252,7 +253,7 @@ const STORES = [
 ];
 
 // ── Map ───────────────────────────────────────────────────────────────────────
-const map = L.map('map', { zoomControl: true }).setView([28.620, 77.17], 11);
+const map = L.map('map', { zoomControl: true, scrollWheelZoom: false }).setView([28.620, 77.17], 11);
 // Try tile providers in order until one loads
 const tileProviders = [
   {
@@ -308,6 +309,7 @@ const AQILayer = L.Layer.extend({
     const map = this._map;
     const size = map.getSize();
     const W = size.x, H = size.y;
+    if (!(W > 0 && H > 0)) return;   // hidden / not laid out yet: the next resize redraws
     this._canvas.width = W; this._canvas.height = H;
     const tl = map.containerPointToLayerPoint([0,0]);
     L.DomUtil.setPosition(this._canvas, tl);

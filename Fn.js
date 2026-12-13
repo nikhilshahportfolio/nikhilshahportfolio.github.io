@@ -281,3 +281,30 @@ setInterval(updateClock, 1000);
   $('lxClose').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });  // click outside closes
 })();
+
+// case studies: two small buttons in the bottom-right corner, jump to top / bottom
+(function scrollButtons() {
+  if (!document.querySelector('.project-card-casestudy')) return;
+  const box = document.createElement('div');
+  box.className = 'scroll-btns';
+  box.innerHTML =
+    '<button type="button" data-to="top" aria-label="Scroll to top">↑</button>' +
+    '<button type="button" data-to="bottom" aria-label="Scroll to bottom">↓</button>';
+  document.body.appendChild(box);
+  const [up, down] = box.querySelectorAll('button');
+  up.addEventListener('click', () => window.scrollTo({ top: 0 }));
+  down.addEventListener('click', () => window.scrollTo({ top: document.documentElement.scrollHeight }));
+  function update() {
+    const y = window.scrollY;
+    up.disabled = y < 40;
+    down.disabled = window.innerHeight + y >= document.documentElement.scrollHeight - 40;
+  }
+  let busy = false;
+  window.addEventListener('scroll', () => {
+    if (busy) return;
+    busy = true;
+    requestAnimationFrame(() => { update(); busy = false; });
+  });
+  window.addEventListener('resize', update);
+  update();
+})();

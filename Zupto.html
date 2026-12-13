@@ -5,114 +5,354 @@
   <link href="Styles/style.css" rel="stylesheet" />
   <script src="Fn.js" defer></script>
   <meta charset="UTF-8">
-  <meta name="description" content="Zupto: a satirical delivery app about how high AQI affects gig workers. Case study by Nikhil Shah.">
+  <meta name="description" content="Zupto: a satirical delivery app about how high AQI affects delivery riders. Case study by Nikhil Shah.">
   <link rel="icon" href="data:,">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zupto</title>
+  <title>zupto — nikhil shah</title>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="nikhil shah">
+  <meta property="og:title" content="zupto — nikhil shah">
+  <meta property="og:description" content="Zupto: a satirical delivery app about how high AQI affects delivery riders. Case study by Nikhil Shah.">
+  <meta property="og:url" content="https://nikhilshahportfolio.github.io/Zupto.html">
+  <meta property="og:image" content="https://nikhilshahportfolio.github.io/Images/zupto/Zupto-card-960.webp">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="Zupto logo">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400..700;1,400..700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,400..700;1,400..700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet"></noscript>
 </head>
 
 <body>
-  <section class="project-card-casestudy cs">
+  <section class="project-card-casestudy cs cs-typed">
     <div id="site-header"></div>
-    <div class="cs-meta">
-      <h3 class="cs-title">zupto</h3>
-      <div class="cs-meta-info">
-        <span class="cs-small">march 2026</span>
-        <span class="cs-small">collaborated with janvi &amp; yadhu</span>
-      </div>
-      <div class="cs-meta-tags">
-        <span class="cs-tag">data visualisation</span>
-        <span class="cs-tag">ui ux</span>
-        <span class="cs-tag">provocative</span>
-      </div>
+    <div class="cs-meta has-note">
+      <h3 class="cs-title" style="color:#49369A">zupto</h3>
+      <dl class="cs-facts">
+        <dt>tags</dt><dd>app · provocation · data visualisation · ui/ux</dd>
+        <dt>role</dt><dd>research, provocation, graphics, the aqi map</dd>
+        <dt>team</dt><dd>nikhil shah, janvi beherani, yadhukrishnan mukundan</dd>
+        <dt>time</dt><dd>2 weeks, march 2026</dd>
+        <dt>tools</dt><dd>figma, figjam, notebook</dd>
+      </dl>
+      <aside class="cs-note">
+        <p><b>what:</b> a clone delivery app about the air riders breathe. <b>why:</b> users never see the toxic zones riders work in. <b>how:</b> aqi alerts, coupons and a health-tax bill. i worked mostly on the research and the aqi map.</p>
+      </aside>
     </div>
 
-    <section class="cs-row" data-nav="The air">
-      <h4 class="cs-head">the air</h4>
-      <p>an average gig worker spends 8 to 12 hours a day outside — exposed, on a two-wheeler, breathing whatever the
-        city is breathing. and in delhi, what the city is breathing is the worst air in the world.</p>
-      <p>the government knows. the companies know. but they have no reason to move until the people who use these apps
-        start asking questions.</p>
-    </section>
-
-    <section class="cs-row" data-nav="Why users">
-      <h4 class="cs-head">why we went after the users</h4>
-      <div class="cs-cols">
-      <p>so we targeted users — not because they are the most guilty, but because they are the most powerful. these
-        companies exist to serve them. if users become aware and uncomfortable, the companies have no choice but to
-        respond.</p>
-      <p>we chose a dummy app as the medium because it's the easiest thing to onboard someone into. they think they know
-        what they're doing. that assumption is the bait. the guilt trip comes after.</p>
-      <p>it came out as two things: a map, and a provocation.</p>
-      </div>
-    </section>
-
-    <section class="cs-row" data-nav="The map">
-      <h4 class="cs-head">the map</h4>
-      <p>we pulled data from CPCB's AQI monitoring stations and mapped it against the locations of dark stores across
-        delhi — the warehouses gig workers spend most of their time around, picking up and dropping off orders.</p>
-      <p>the finding was uncomfortable: most dark stores sit in the most crowded parts of the city. crowded areas drive
-        more demand, more demand means more dark stores, more dark stores mean more congestion — and more pollution.</p>
+    <section class="cs-row" id="problem" data-nav="problem">
+      <h4 class="cs-head"><span class="cs-stamp">[problem]</span></h4>
+      <p class="cs-lead"><b>a delivery worker in delhi spends half of the day outside and breathes air of around 300+ aqi,
+          which causes severe diseases.</b></p>
 
       <figure class="fig">
-        <iframe src="Images/zupto/delhi_aqi_map_2024.html" width="100%" height="500px" style="border:none;"></iframe>
-        <figcaption>delhi aqi, november. a heatmap over a live street map. zoom and drag around.</figcaption>
+        <img src="Images/zupto/cover%20image%201st.webp" class="cs-cover" width="400" height="225" decoding="async"
+          alt="a delivery rider with a purple delivery bag, stuck in delhi traffic">
       </figure>
 
-      <p>the map takes about 40 datasets, picks the highest aqi month (november) and shows it as one continuous colour
-        field.</p>
-      <p>first we divided zones with voronoi diagrams — every location went to its nearest monitoring station, so each
-        boundary sat exactly halfway between two stations. but air doesn't stop at a border. so as a last step we
-        switched to a heatmap, which is a better way to show anything in the air.</p>
-      <p class="cs-mark">november's peak: 300–380, very poor. the yearly average said 180.</p>
+      <figure class="fig">
+        <div class="viz-day" role="img" aria-label="a 24-hour day as 24 boxes: 8 to 12 of them are spent outside on a two-wheeler">
+          <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="maybe"></span><span class="maybe"></span><span class="maybe"></span><span class="maybe"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="viz-day-key" aria-hidden="true">
+          <span style="grid-column: 1 / 9"><b>8 hrs</b> outside</span>
+          <span style="grid-column: 9 / 13"><b>12</b></span>
+          <span style="grid-column: 13 / 25">24 hrs</span>
+        </div>
+        <figcaption>one box = one hour. solid: every day. striped: on longer days.</figcaption>
+        <!-- TODO: add the source for "8 to 12 hours a day" to the caption above, e.g. "source: …" -->
+      </figure>
+
+      <p class="cs-box">how might we bring this problem in front of people who have the agency to take action?</p>
+    </section>
+
+    <section class="cs-row" id="research" data-nav="research">
+      <h4 class="cs-head"><span class="cs-stamp">[research]</span></h4>
+      <p class="cs-lead"><b>so we mapped the day of a delivery rider, and found the basic routine.</b></p>
+
+      <figure class="fig">
+        <svg class="viz-loop" viewBox="0 0 360 160" role="img" aria-label="a loop: dark store, out to deliveries, back to the dark store, again and again">
+          <defs>
+            <marker id="loop-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0 0 L8 4 L0 8 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <rect class="is-key" x="8" y="55" width="110" height="40"/>
+          <text class="is-key" x="63" y="80">dark store</text>
+          <rect x="242" y="55" width="110" height="40"/>
+          <text x="297" y="80">deliveries</text>
+          <path d="M70 50 C 110 22, 250 22, 290 50" marker-end="url(#loop-arrow)"/>
+          <path d="M290 100 C 250 128, 110 128, 70 100" marker-end="url(#loop-arrow)"/>
+          <text class="viz-loop-note" x="180" y="18">pick up, ride out</text>
+          <text class="viz-loop-note" x="180" y="148">ride back, wait</text>
+          <text class="viz-loop-mid" x="180" y="80">↻ all day</text>
+        </svg>
+        <figcaption>a rider's day: one loop, on repeat.</figcaption>
+      </figure>
+
+      <p>we pulled data from CPCB's AQI monitoring stations and mapped it against the dark stores across delhi, the
+        warehouses riders wait around between orders.</p>
+      <p>most dark stores sit in the most crowded parts of the city, and it feeds itself.</p>
+
+      <figure class="fig">
+        <ol class="viz-flow" aria-label="crowded area, then more demand, then more dark stores, then more congestion, then more pollution">
+          <li><span class="viz-box">crowded area</span></li>
+          <li><span class="viz-box">more demand</span></li>
+          <li><span class="viz-box">more dark stores</span></li>
+          <li><span class="viz-box">more congestion</span></li>
+          <li class="is-key"><span class="viz-box">more pollution</span></li>
+        </ol>
+      </figure>
+
+      <figure class="fig cs-map">
+        <iframe class="cs-map-live" src="Images/zupto/delhi_aqi_map_2024.html" width="100%" height="500px" loading="lazy" style="border:none;" title="delhi aqi heatmap, november"></iframe>
+        <img class="cs-map-still" src="Images/zupto/delhi-aqi-map.webp" width="800" height="800" loading="lazy" decoding="async" alt="delhi in november: the whole city under a red aqi heatmap, with 77 dark stores marked across it">
+        <figcaption><span class="cs-map-live">delhi aqi, november. a heatmap over a live street map. use + / − to zoom, drag to move.</span><span class="cs-map-still">delhi aqi, november. the live map is on the desktop version.</span></figcaption>
+      </figure>
+
+      <p class="cs-sub">how the map is made</p>
+      <p>first we gathered 40 datasets of aqi readings and the locations of dark stores, then merged them together,
+          with the aqi stations as reading points. we drew boundaries outwards from each station, which made it look
+          like voronoi zones. but then we moved to a smoother transition, because air can't be divided into zones.</p>
+
+      <figure class="fig">
+        <p class="viz-title">november's air was nearly twice as bad as the yearly average said.</p>
+        <div class="viz-bars is-tall" role="img" aria-label="delhi aqi on a 0 to 500 scale. yearly average: 180, moderate. november peak: 300 to 380, very poor.">
+          <div class="viz-scale" aria-hidden="true">
+            <span>0–100</span><span>moderate</span><span>poor</span><span>very poor</span><span>severe</span>
+          </div>
+          <span class="viz-label">yearly avg</span>
+          <div class="viz-track">
+            <span class="viz-bar" style="width: 36%"></span>
+            <span class="viz-val" style="left: 36%">180 <small>aqi</small></span>
+          </div>
+          <span class="viz-label">november</span>
+          <div class="viz-track">
+            <span class="viz-bar is-key" style="width: 60%"></span>
+            <span class="viz-bar is-range" style="left: 60%; width: 16%"></span>
+            <span class="viz-val" style="left: 76%">300–380 <small>aqi</small></span>
+          </div>
+          <div class="viz-scale viz-scale-num" aria-hidden="true">
+            <span>0</span><span>100</span><span>200</span><span>300</span><span><span>400</span><span>500</span></span>
+          </div>
+        </div>
+        <figcaption>aqi, delhi, 2024. striped: the spread of november's peak across stations. source: cpcb monitoring stations.</figcaption>
+      </figure>
+      <!-- TODO: check the caption above: is 300–380 the spread across stations, or the range of november's daily peaks? -->
+
       <p>that's the air a rider breathes for 8 to 12 hours, every winter, every day.</p>
+
+      <figure class="fig">
+        <div class="cs-img-pair">
+          <img src="Images/zupto/comp1.webp" width="572" height="431" loading="lazy" decoding="async" style="flex-grow: 1327; aspect-ratio: 572 / 431"
+            alt="the map zoomed into shadipur: an aqi station reading 350.9, very poor">
+          <img src="Images/zupto/comp2.webp" width="562" height="395" loading="lazy" decoding="async" style="flex-grow: 1423; aspect-ratio: 562 / 395"
+            alt="the map zoomed into kirti nagar: a dark store pin inside the red aqi layer">
+        </div>
+        <figcaption>the aqi and station are next to each other and show the fatal condition of the air.</figcaption>
+      </figure>
+
+      <p>we took the data from interviewing the delivery riders, and most of them felt problems in these areas.</p>
+
+      <figure class="fig">
+        <p class="viz-title">four of the five riders cough, and four struggle to breathe.</p>
+        <div class="viz-riders" role="img" aria-label="five delivery riders. bharat: 10 hours a day on the road, 2 months on the job, breathing trouble. pravin: 12 hours, 10 months, cough and breathing trouble. jagdish: 11 hours, 17 months, cough, eyes and breathing trouble. ashok: 13 hours, more than 12 months, cough, eyes and breathing trouble. hasan: 9 hours, 15 months, cough and eye trouble.">
+          <span class="viz-rh" aria-hidden="true"></span>
+          <span class="viz-rh" aria-hidden="true">hours on the road, of 24</span>
+          <span class="viz-rh is-num" aria-hidden="true">on the job</span>
+          <span class="viz-rh is-sym" aria-hidden="true">cough</span>
+          <span class="viz-rh is-sym" aria-hidden="true">eyes</span>
+          <span class="viz-rh is-sym" aria-hidden="true">breath&shy;ing</span>
+
+          <span class="viz-label">bharat</span>
+          <span class="viz-track"><span class="viz-bar" style="width: 41.67%"></span><span class="viz-val" style="left: 41.67%">10h</span></span>
+          <span class="viz-num">2 mo</span>
+          <span class="viz-sym"></span><span class="viz-sym"></span><span class="viz-sym is-yes"></span>
+
+          <span class="viz-label">pravin</span>
+          <span class="viz-track"><span class="viz-bar" style="width: 50%"></span><span class="viz-val" style="left: 50%">12h</span></span>
+          <span class="viz-num">10 mo</span>
+          <span class="viz-sym is-yes"></span><span class="viz-sym"></span><span class="viz-sym is-yes"></span>
+
+          <span class="viz-label">jagdish</span>
+          <span class="viz-track"><span class="viz-bar" style="width: 45.83%"></span><span class="viz-val" style="left: 45.83%">11h</span></span>
+          <span class="viz-num">17 mo</span>
+          <span class="viz-sym is-yes"></span><span class="viz-sym is-yes"></span><span class="viz-sym is-yes"></span>
+
+          <span class="viz-label">ashok</span>
+          <span class="viz-track"><span class="viz-bar" style="width: 54.17%"></span><span class="viz-val" style="left: 54.17%">13h</span></span>
+          <span class="viz-num">12+ mo</span>
+          <span class="viz-sym is-yes"></span><span class="viz-sym is-yes"></span><span class="viz-sym is-yes"></span>
+
+          <span class="viz-label">hasan</span>
+          <span class="viz-track"><span class="viz-bar" style="width: 37.5%"></span><span class="viz-val" style="left: 37.5%">9h</span></span>
+          <span class="viz-num">15 mo</span>
+          <span class="viz-sym is-yes"></span><span class="viz-sym is-yes"></span><span class="viz-sym"></span>
+        </div>
+      </figure>
+
+      <p class="cs-sub">key quote</p>
+      <p>the air causes them irritation and protective gears might be helpful.</p>
+
+      <p class="cs-sub">insights</p>
+      <ul class="cs-steps cs-box is-key">
+        <li>to deliver on time, they take the shortest routes, and those are usually where the aqi is highest.</li>
+        <li>gear that filters the air is expensive, and out of their reach.</li>
+        <li>treatment costs too much, so the symptoms are left to grow.</li>
+      </ul>
+
+      <figure class="fig">
+        <p class="viz-title">the customer's journey: six steps, and no air in any of them.</p>
+        <div class="viz-journey-wrap">
+        <table class="viz-journey">
+          <thead><tr><th scope="col">stage</th><th scope="col">doing</th><th scope="col">thinking</th><th scope="col">air they breathe</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">opens the app</th><td>on the couch, 9:40 pm. taps the zupto icon.</td><td class="viz-think">"i'm hungry. what's fastest?"</td><td class="viz-air"><span role="img" aria-label="0 of 5"><i></i><i></i><i></i><i></i><i></i></span></td></tr>
+            <tr><th scope="row">picks food</th><td>sorts by delivery time. adds a biryani.</td><td class="viz-think">"10 minutes? perfect."</td><td class="viz-air"><span role="img" aria-label="0 of 5"><i></i><i></i><i></i><i></i><i></i></span></td></tr>
+            <tr><th scope="row">pays</th><td>applies a coupon, taps pay.</td><td class="viz-think">"cheap and quick."</td><td class="viz-air"><span role="img" aria-label="0 of 5"><i></i><i></i><i></i><i></i><i></i></span></td></tr>
+            <tr><th scope="row">waits</th><td>watches the rider dot crawl across the map.</td><td class="viz-think">"why 2 more minutes?"</td><td class="viz-air"><span role="img" aria-label="0 of 5"><i></i><i></i><i></i><i></i><i></i></span></td></tr>
+            <tr><th scope="row">receives</th><td>takes the bag at the door and shuts it.</td><td class="viz-think">"didn't really look at him."</td><td class="viz-air"><span role="img" aria-label="0 of 5"><i></i><i></i><i></i><i></i><i></i></span></td></tr>
+            <tr><th scope="row">closes the app</th><td>rates five stars. eats. forgets.</td><td class="viz-think">"done."</td><td class="viz-air"><span role="img" aria-label="0 of 5"><i></i><i></i><i></i><i></i><i></i></span></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <figcaption>ordering dinner on zupto.</figcaption>
+      </figure>
+
+      <figure class="fig">
+        <p class="viz-title">the rider's journey: the air gets worse at every step.</p>
+        <div class="viz-journey-wrap">
+        <table class="viz-journey is-rider">
+          <thead><tr><th scope="col">stage</th><th scope="col">doing</th><th scope="col">thinking</th><th scope="col">air they breathe</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">starts the shift</th><td>rides out, logs in, checks for surge pricing.</td><td class="viz-think">"i need the full day of orders to make this worth it."</td><td class="viz-air"><span role="img" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></td></tr>
+            <tr><th scope="row">accepts</th><td>accepts within seconds.</td><td class="viz-think">"reject one and my rating drops."</td><td class="viz-air"><span role="img" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></td></tr>
+            <tr><th scope="row">rides to store</th><td>cuts through the main road, no detours.</td><td class="viz-think">"the short route is the smoky one. no time to choose."</td><td class="viz-air"><span role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td></tr>
+            <tr><th scope="row">picks up</th><td>waits outside, engine running, among other bikes.</td><td class="viz-think">"just breathe through it. a good mask costs too much."</td><td class="viz-air"><span role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td></tr>
+            <tr><th scope="row">rides to door</th><td>races the 10 minute clock.</td><td class="viz-think">"late means a penalty."</td><td class="viz-air"><span role="img" aria-label="5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr>
+            <tr><th scope="row">hands over, repeats</th><td>hands the bag over, opens the next order.</td><td class="viz-think">"that cough again. a day off is a day unpaid."</td><td class="viz-air"><span role="img" aria-label="5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <figcaption>the same order, from the rider's side.</figcaption>
+      </figure>
     </section>
 
-    <section class="cs-row" data-nav="The app">
-      <h4 class="cs-head">the app</h4>
-      <p>we replicated zepto's UI exactly — same layout, same visual language, same checkout flow.</p>
+    <section class="cs-row" id="define" data-nav="define">
+      <h4 class="cs-head"><span class="cs-stamp">[define]</span></h4>
+      <p class="cs-lead"><b>users are the most powerful people in this system, so the provocation is aimed at them.</b></p>
 
       <figure class="fig">
-        <img src="Images/zupto/Shot(1).webp" class="ghar-hero" alt="the zupto home screen, copied from zepto" width="1600" height="1200" loading="lazy" decoding="async">
-        <figcaption>the home screen. looks exactly like the real thing.</figcaption>
+        <p class="viz-title">the pressure has to start with the users.</p>
+        <ol class="viz-flow" aria-label="users push companies, companies protect riders">
+          <li class="is-key"><span class="viz-box">users<small>most power. the apps exist to serve them.</small></span></li>
+          <li><span class="viz-box">companies<small>move when users get uncomfortable.</small></span></li>
+          <li><span class="viz-box">riders<small>breathe it, 8–12 hrs a day.</small></span></li>
+        </ol>
       </figure>
 
-      <p>but at every stage of the app, something is slightly different.</p>
+      <p class="cs-sub">why we went after the users</p>
+      <p>not because they are guilty, but because they hold the power to bring change and make the people do things
+          which are responsible to solve these problems. if users become aware and uncomfortable, the companies have no
+          choice but to respond.</p>
 
       <figure class="fig">
-        <img src="Images/zupto/Shot(3).webp" class="ghar-hero" alt="a zupto screen with small differences from zepto" width="1600" height="1200" loading="lazy" decoding="async">
-        <figcaption>same flow, one detail off. this is where it starts.</figcaption>
+        <p class="viz-title">what the notebook came to, before the clone app.</p>
+        <dl class="viz-cols viz-affinity is-2">
+          <div><dt>intent</dt>
+            <dd>better working conditions for delivery riders, with the companies.</dd>
+            <dd>advocacy: to someone in power, for change. biased. push a point of view.</dd>
+            <dd>help people understand the human impact of aqi.</dd>
+          </div>
+          <div><dt>the data</dt>
+            <dd>400–500 dark stores in delhi ncr, in crowded places, for quick delivery.</dd>
+            <dd>hotspots: saket, hauz khas, connaught place, karol bagh, rohini, janakpuri, dwarka…</dd>
+            <dd>exposure = concentration × time × activity.</dd>
+            <dd>+10 µg/m³ of pm2.5 ≈ 0.6–1 year of life lost.</dd>
+            <dd>bronchitis, copd, asthma attacks.</dd>
+          </div>
+        </dl>
+        <figcaption>our notes, grouped. redrawn from the notebook.</figcaption>
       </figure>
 
-      <p>the address selection screen shows you the aqi of your delivery zone. most users don't know what kind of air
-        they're living inside — this puts it in front of them, unavoidably.</p>
+      <figure class="fig">
+        <p class="viz-title">the ideas before the clone app.</p>
+        <ul class="viz-ideas">
+          <li class="is-key">the clone app</li>
+          <li>a cigarette-style tax and a smoking room</li>
+          <li>a model of a man on a bike, with transparent lungs</li>
+          <li>a bike rider model with different data at different spots</li>
+          <li>a physical artifact or a ritual activity</li>
+          <li>a phone dot grid: "one out of …"</li>
+        </ul>
+      </figure>
+
+      <p>a clone app will bring the guilt inside the user, and it will be the easiest to onboard someone on. it came out
+        as two things: a map, and a provocation.</p>
+
+
+      <p class="cs-sub">scope</p>
+      <p>a clone app which advocates to users, putting in the map and real health and disease insights while provoking
+        the user.</p>
+    </section>
+
+    <section class="cs-row" id="ideate" data-nav="ideate">
+      <h4 class="cs-head"><span class="cs-stamp">[ideate]</span></h4>
+      <p class="cs-lead"><b>same ordering flow, but at every step something shocking.</b></p>
+
+      <figure class="fig">
+        <img src="Images/zupto/sketch-3-day-in-the-life.svg" class="cs-sketch" width="1250" height="910" loading="lazy" decoding="async"
+          alt="notebook sketch: a day in the life of a delivery rider, the cigarette and smoking room idea, a rider model with transparent lungs, and how each order raises the aqi">
+      </figure>
+
+      <figure class="fig">
+        <img src="Images/zupto/sketch-1-rider-data-and-aqi-map.svg" class="cs-sketch" width="1380" height="1090" loading="lazy" decoding="async"
+          alt="notebook sketch: rider data, a disease view, a phone dot grid, and an aqi zone map with the rider's route from the store to home">
+      </figure>
+
+      <figure class="fig">
+        <img src="Images/zupto/sketch-2-app-screens-and-ads.svg" class="cs-sketch" width="1560" height="930" loading="lazy" decoding="async"
+          alt="notebook sketch: the app flow with location and a 130 minute delivery time, a smoke screen animation, a sale page with aqi kits, and ad ideas">
+      </figure>
+    </section>
+
+    <section class="cs-row" id="solution" data-nav="solution">
+      <h4 class="cs-head"><span class="cs-stamp">[solution]</span></h4>
+      <p class="cs-lead"><b>a clone delivery app which provokes the user to advocate for them about the suffering of
+          delivery riders.</b></p>
+
+      <div class="cs-split" style="--mw:46%">
+        <div class="cs-split-text">
+          <p>the address screen shows the aqi of your delivery zone. most users don't know what air they live inside; this
+            reveals the number around their locality.</p>
+        </div>
+        <figure class="fig">
+          <img src="Images/zupto/Shot(3).webp" class="ghar-hero cs-crop-phone" alt="a zupto screen with small differences from zepto" width="1600" height="1200" loading="lazy" decoding="async">
+          <figcaption>the address has a red alert icon of aqi.</figcaption>
+        </figure>
+      </div>
 
       <figure class="fig">
         <img src="Images/zupto/Shot.webp" class="ghar-hero" alt="address selection screen showing aqi" width="1600" height="1200" loading="lazy" decoding="async">
-        <figcaption>address selection, with the aqi of your zone.</figcaption>
+        <figcaption>address selection shows the time according to the aqi of their zone.</figcaption>
       </figure>
 
-      <figure class="fig">
-        <img src="Images/zupto/Shot(2).webp" class="ghar-hero" alt="delivery time screen" width="1600" height="1200" loading="lazy" decoding="async">
-        <figcaption>delivery time, now in hours.</figcaption>
-      </figure>
+      <div class="cs-split is-flip" style="--mw:46%">
+        <div class="cs-split-text">
+          <p>your rider now takes longer routes to avoid the fatal zones and reaches your house later, but you will be
+            appreciated if you buy the product for them, which will decrease the delivery time. hence, you get quick
+            delivery.</p>
+        </div>
+        <figure class="fig">
+          <img src="Images/zupto/Shot(2).webp" class="ghar-hero cs-crop-phone" alt="a sale screen for air gadgets: masks and air filters" width="1600" height="1200" loading="lazy" decoding="async">
+          <figcaption>a big sale on air gadgets.</figcaption>
+        </figure>
+      </div>
 
-      <p>your delivery time is not 10 minutes. it's hours — because in a high aqi zone, your rider is taking a longer
-        route to avoid the most polluted corridors. you can bring that time down, but only if you purchase protective
-        equipment for the rider.</p>
-
-      <figure class="fig">
-        <img src="Images/zupto/Shot(4).webp" class="ghar-hero" alt="zupto loading screen" width="1600" height="1200" loading="lazy" decoding="async">
-        <figcaption>the loading screen.</figcaption>
-      </figure>
-
-      <p>tapping a coupon doesn't give you a discount. one shows how many hours a rider is exposed to toxic air in a
-        year. the other opens infographics on airborne diseases — scientifically documented, unglamorous, real. nobody
-        wants to read it. that's the point.</p>
+      <p>coupons don't give discounts. one shows how many hours a year a rider breathes toxic air. the other opens
+        infographics on airborne diseases.</p>
 
       <figure class="fig">
         <img src="Images/zupto/Shot(5).webp" class="ghar-hero" alt="coupon showing a rider's yearly exposure hours" width="1600" height="1200" loading="lazy" decoding="async">
@@ -121,24 +361,37 @@
 
       <figure class="fig">
         <img src="Images/zupto/Shot(6).webp" class="ghar-hero" alt="coupon opening airborne disease infographics" width="1600" height="1200" loading="lazy" decoding="async">
-        <figcaption>coupon two: infographics on airborne diseases.</figcaption>
+        <figcaption>coupon two: airborne diseases.</figcaption>
       </figure>
-    </section>
 
-    <section class="cs-row" data-nav="The bill">
-      <h4 class="cs-head">the bill</h4>
-      <p>before you place your order, there's one more thing on the bill. a health tax — ₹29 on average. but it doesn't
-        sit as one number. it explodes into a long scroll — every disease a rider is likely developing from years of
-        breathing delhi's air, each one assigned a fraction of the rupee. PM2.5. benzene. carbon monoxide. the diseases
-        they cause. you have to scroll through all of it to place your order.</p>
-      <p class="cs-mark">health tax: ₹29 on average. you scroll the whole list to pay it.</p>
-      <p>it's not accurate. it was never meant to be. the point is the scroll — the weight of the list, the realisation
-        that ₹29 cannot actually cover any of this.</p>
+      <p class="cs-sub">the bill</p>
+      <p>before paying, the bill adds a health tax, which is a long scroll of every possible disease a rider is likely
+        developing, PM2.5, benzene, carbon monoxide, each charged a fraction of a rupee.</p>
+      <svg class="cs-point-right" viewBox="0 0 240 24" aria-hidden="true" focusable="false">
+        <path d="M2 4 C 40 22, 150 18, 232 12"/>
+        <path d="M222 5 L 233 12 L 221 19"/>
+      </svg>
+      <p class="cs-mark">health tax: ₹29 on average.</p>
       <figure class="fig cs-margin-fig">
         <img src="Images/zupto/Taxingthemhero.webp" width="400" height="3194" loading="lazy"
           alt="the full health tax bill: a long list of diseases and pollutants, each charged a fraction of a rupee">
-        <figcaption>the whole bill, top to bottom.</figcaption>
+        <figcaption>the whole bill, top to bottom. the numbers are illustrative.</figcaption>
       </figure>
+    </section>
+
+    <section class="cs-row" id="outcome" data-nav="outcome">
+      <h4 class="cs-head"><span class="cs-stamp">[outcome]</span></h4>
+      <p class="cs-lead"><b>in the final review, it made people stop and think about a problem we all live in and
+          mostly ignore.</b></p>
+
+      <p>the health tax was not expected by anyone, which was very catchy for the mates.</p>
+    </section>
+
+    <section class="cs-row" id="reflection" data-nav="reflection">
+      <h4 class="cs-head"><span class="cs-stamp">[reflection]</span></h4>
+
+      <p>i learnt people put effort into things if they are served nicely. i would like to make it a full app and put it
+        on the play store, to see how much it provokes people before taking it down.</p>
     </section>
 
       <!-- <section class="cs-row" data-nav="Credits">
@@ -148,14 +401,14 @@
       </section> -->
 
     <nav class="cs-seq" aria-label="Case studies">
-      <a href="Gharjohumpichechhodaaye.html" class="project-button cs-seq-prev"><span class="link-arrow" aria-hidden="true">&lt; &lt;</span> Previous: <i>Ghar jo hum piche chhod aaye</i></a>
-      <a href="index.html" class="project-button cs-seq-next">Back to all work <span class="link-arrow" aria-hidden="true">&gt; &gt;</span></a>
+      <a href="Ministryofmisconduct.html" class="project-button cs-seq-prev"><span class="link-arrow" aria-hidden="true">&lt; &lt;</span> Previous: Ministry of Misconduct</a>
+      <a href="Pouras.html" class="project-button cs-seq-next">Next: Pou-ras <span class="link-arrow" aria-hidden="true">&gt; &gt;</span></a>
     </nav>
 
   </section>
 
   <footer class="foot">
-    <span>Designed and Developed by Nikhil shah</span>
+    <span>Designed and developed by Nikhil Shah</span>
     <span>theme is inspired by the game <a href="https://papersplea.se/" target="_blank" rel="noopener">Papers, Please</a></span>
   </footer>
 </body>

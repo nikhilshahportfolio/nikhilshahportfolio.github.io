@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link href="Styles/style.css" rel="stylesheet" />
+  <script src="Fn.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="description" content="Pou-ras: a juice machine that reads how you play a xylophone and pours a drink to match your mood. Case study by Nikhil Shah.">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>pou-ras — nikhil shah</title>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="nikhil shah">
+  <meta property="og:title" content="pou-ras — nikhil shah">
+  <meta property="og:description" content="Pou-ras: a juice machine that reads how you play a xylophone and pours a drink to match your mood. Case study by Nikhil Shah.">
+  <meta property="og:url" content="https://nikhilshahportfolio.github.io/Pouras.html">
+  <meta property="og:image" content="https://nikhilshahportfolio.github.io/Images/pourus/cover.jpg">
+  <meta property="og:image:width" content="1164">
+  <meta property="og:image:height" content="756">
+  <meta property="og:image:alt" content="Pou-ras: an mdf box with wooden xylophone bars on top and a paper cup under the spout">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,400..700;1,400..700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet"></noscript>
+</head>
+
+<body>
+  <section class="project-card-casestudy cs cs-pouras cs-typed">
+    <div id="site-header"></div>
+    <div class="cs-meta has-note">
+      <h3 class="cs-title">pou-ras</h3>
+      <p class="cs-tagline">what if a machine could understand how you feel, without asking you a single question?</p>
+      <dl class="cs-facts">
+        <dt>type</dt><dd>physical computing · smart object</dd>
+        <dt>role</dt><dd>research, code, relay, physical computing, prototyping</dd>
+        <dt>team</dt><dd>nikhil shah, janvi beherani, priyanshi aghera, vaishnavi venkatesh</dd>
+        <dt>time</dt><dd>september 2026</dd>
+        <dt>tools</dt><dd>arduino, max9814 microphone module, relays, juice pumps, led, wooden xylophone</dd>
+      </dl>
+      <aside class="cs-note">
+        <p><b>what:</b> a juice machine that reads your mood from how you play a xylophone. <b>why:</b> to see if a
+          machine can infer a mood without being told. <b>how:</b> a sound module, an arduino and three relay pumps.
+          i worked mostly on the code, the relays and the wiring.</p>
+      </aside>
+    </div>
+
+    <section class="cs-row" id="problem" data-nav="problem">
+      <h4 class="cs-head"><span class="cs-stamp">[problem]</span></h4>
+      <p class="cs-lead"><b>what if you could express yourself without meaning to, and let the machine decide?</b></p>
+
+      <figure class="fig">
+        <img src="Images/pourus/cover.webp" class="cs-cover" width="1164" height="756" decoding="async"
+          alt="the machine: an mdf box with wooden xylophone bars on top and a paper cup under the spout">
+      </figure>
+
+      <p>the brief: a multi-node system with no screens and no phones, that expresses its state physically.</p>
+
+      <p>so the question became: what if you didn't choose at all? you express yourself involuntarily, and the machine
+        decides for you.</p>
+
+      <p class="cs-box">how might we make a machine infer human actions without providing it literally?</p>
+    </section>
+
+    <section class="cs-row" id="research" data-nav="research">
+      <h4 class="cs-head"><span class="cs-stamp">[research]</span></h4>
+      <p class="cs-lead"><b>we looked at how mood shows up in expression, in sound and in taste.</b></p>
+
+      <p>the project was only around two weeks long, so we did not really have time to do primary research. we made most
+        of it on secondary research.</p>
+
+      <p>from secondary research we found that certain flavours trigger certain moods in people. but mood is subjective,
+        and it changes from person to person. so that the machine could infer, we made each flavour objective to one mood:
+        sweet flavours generally go with a happy mood, light ones stay neutral, and bitter ones go with sad. each mood got
+        a flavour family:</p>
+
+      <figure class="fig">
+        <dl class="viz-cols is-moods" aria-label="moods and their flavours. happy: citrus, orange, lemon, sweet lime. neutral: sparkling water, green apple, pear. sad: pomegranate, cranberry, black grape.">
+          <div class="is-happy"><dt>happy</dt><dd>citrus</dd><dd>orange</dd><dd>lemon</dd><dd>sweet lime</dd></div>
+          <div class="is-neutral"><dt>neutral</dt><dd>sparkling water</dd><dd>green apple</dd><dd>pear</dd></div>
+          <div class="is-sad"><dt>sad</dt><dd>pomegranate</dd><dd>cranberry</dd><dd>black grape</dd></div>
+        </dl>
+      </figure>
+
+      <p class="cs-sub">insights</p>
+      <ul class="cs-steps cs-box is-key">
+        <li>the machine cannot infer by itself, so we have to give the data for the machine to adapt it.</li>
+        <li>taste and mood are subjective, so we made them objective for the machine to work with.</li>
+      </ul>
+
+      <p class="cs-sub">user journey</p>
+      <figure class="fig pj-fig">
+        <svg class="pj-svg pj-basic" viewBox="0 0 568 86" role="img" aria-labelledby="pjb-title">
+          <title id="pjb-title">basic user journey in 3 steps. user: 1, input, plays the xylophone. machine: 2, machine infers, reads the mood from the sound. machine: 3, output, pours the juice.</title>
+          <text class="pj-lane" x="88" y="12">user</text>
+          <text class="pj-lane" x="284" y="12">machine</text>
+          <text class="pj-lane" x="480" y="12">machine</text>
+          <path class="pj-arrow" d="M178 52 H192" marker-end="url(#pjb-h)"/>
+          <path class="pj-arrow" d="M374 52 H388" marker-end="url(#pjb-h)"/>
+          <defs><marker id="pjb-h" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="pj-head"/></marker></defs>
+          <g class="pj-you"><rect x="0.5" y="24.5" width="175" height="55" rx="8"/>
+          <text class="pj-n" x="12" y="47">1</text><text class="pj-t" x="28" y="47">input</text>
+          <text class="pj-s" x="28" y="66">plays the xylophone</text></g>
+          <g class="pj-m"><rect x="196.5" y="24.5" width="175" height="55" rx="8"/>
+          <text class="pj-n" x="208" y="47">2</text><text class="pj-t" x="224" y="47">machine infers</text>
+          <text class="pj-s" x="224" y="66">reads the mood</text></g>
+          <g class="pj-m"><rect x="392.5" y="24.5" width="175" height="55" rx="8"/>
+          <text class="pj-n" x="404" y="47">3</text><text class="pj-t" x="420" y="47">output</text>
+          <text class="pj-s" x="420" y="66">pours the juice</text></g>
+        </svg>
+        <figcaption>the idea in three steps: input, the machine infers, output.</figcaption>
+      </figure>
+    </section>
+
+    <section class="cs-row" id="define" data-nav="define">
+      <h4 class="cs-head"><span class="cs-stamp">[define]</span></h4>
+      <p class="cs-sub">scope</p>
+      <ul class="cs-steps cs-box is-key">
+        <li>sound from a wooden xylophone, as the only input</li>
+        <li>intensity and rhythm of the strikes</li>
+        <li>nine sound patterns, mapped to three moods: happy, neutral, sad</li>
+        <li>juice as the output, poured in programmed quantities</li>
+        <li>an led as the only feedback</li>
+      </ul>
+    </section>
+
+    <section class="cs-row" id="ideate" data-nav="ideate">
+      <h4 class="cs-head"><span class="cs-stamp">[ideate]</span></h4>
+      <p class="cs-lead"><b>v1 let you pick your mood, and it failed in testing. v2 is the better version we built from it: it listens and decides for you.</b></p>
+
+      <p class="cs-sub">1 · the first concept</p>
+
+      <p>we started by sketching the form and dimensions of it. the input is the sound; the output is the juice.</p>
+
+      <figure class="fig">
+        <div class="cs-img-pair">
+          <img src="Images/pourus/1-machine-concept.svg" width="1080" height="900" loading="lazy" decoding="async" style="flex-grow: 1"
+            alt="sketch of the first concept: three 500 ml containers feeding one funnel, a cup underneath, and mood lights on the side">
+          <img src="Images/pourus/2-wiring-early-1.svg" width="1080" height="900" loading="lazy" decoding="async" style="flex-grow: 1"
+            alt="early circuit: a piezo sensor into the arduino's a0 pin, pin d8 to a relay, and the relay switching a pump on battery power">
+        </div>
+        <figcaption>the first form, and the first circuit.</figcaption>
+      </figure>
+
+      <p class="cs-sub">2 · v1: three buttons, three moods</p>
+
+        <p>for the mechanism, we first used servo motors with a lid that closed in and out, but it did not hold the water for
+          too long. so we moved to motor pumps, and made small prototypes to see if they would actually work.</p>
+
+      <figure class="fig">
+        <div class="cs-media-pair">
+          <video src="Images/pourus/failedstepper.mp4" poster="Images/pourus/failedstepper-poster.webp" preload="metadata" style="--ar: .5583" width="1072" height="1920" autoplay muted loop playsinline
+            preload="metadata" aria-label="the first mechanism: a motor and lid that could not hold the water"></video>
+          <video src="Images/pourus/pumpproto.mp4" poster="Images/pourus/pumpproto-poster.webp" preload="metadata" style="--ar: .5577" width="464" height="832" autoplay muted loop playsinline
+            preload="metadata" aria-label="the pump prototype pumping water through a tube"></video>
+        </div>
+        <figcaption>left: the motor and lid that leaked. right: the pump prototype that worked.</figcaption>
+      </figure>
+
+        <p>then we attached the arduino and a piezo sensor. the arduino cannot power a pump by itself, so a relay sits between
+          them: the arduino flips the relay, and the relay switches the pump on its own battery supply.</p>
+
+      <figure class="fig">
+        <div class="cs-media-pair">
+          <img src="Images/pourus/phase%201%20image.webp" style="--ar: .75" width="960" height="1280" loading="lazy" decoding="async"
+            alt="the phase 1 rig: a pump in a taped-up cup inside a white frame, a tube running down, and an arduino and relay on the table">
+          <video src="Images/pourus/phase%201%20video.mp4" poster="Images/pourus/phase%201%20video-poster.webp" preload="metadata" style="--ar: .5625" width="576" height="1024" autoplay muted loop playsinline
+            preload="metadata" aria-label="the phase 1 rig pouring"></video>
+        </div>
+        <figcaption>arduino → relay → pump: one sensor, one pump.</figcaption>
+      </figure>
+
+        <p>once it worked for one pump, we connected all three pumps to three piezo sensors. each pump had its own relay,
+          switched on and off by a press. so v1 was basically three press buttons, each with a mood picture stuck on it:
+          you pressed the mood you were feeling, and the machine poured it.</p>
+
+      <figure class="fig">
+        <div class="cs-media-pair">
+          <video src="Images/pourus/threerelay.mp4" poster="Images/pourus/threerelay-poster.webp" preload="metadata" style="--ar: .5577" width="464" height="832" autoplay muted loop playsinline
+            preload="metadata" aria-label="three relays switching three pumps in turn"></video>
+          <img src="Images/pourus/wiring%20the%20relays.webp" style="--ar: .75" width="1200" height="1600" loading="lazy" decoding="async"
+            alt="hands joining wires in front of three bottles, with tubes running out of them">
+        </div>
+        <figcaption>three sensors, three relays, three pumps.</figcaption>
+      </figure>
+
+      <p class="cs-sub">v1 circuit</p>
+      <figure class="fig pj-fig">
+        <svg class="pj-svg pj-circ" viewBox="0 0 580 285" role="img" aria-labelledby="pjc1-title">
+          <title id="pjc1-title">v1 circuit. three piezo sensors, one per mood button, go into the arduino. the arduino runs on supply 1. it switches three hw-482 relays. each relay switches one pump on supply 2, a pack of aa ni-mh batteries: plus goes through the relays, and the pumps return to minus.</title>
+          <defs><marker id="pjc1-h" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="pj-head"/></marker></defs>
+          <text class="pj-lane" x="60" y="14">inputs</text>
+          <text class="pj-lane" x="220" y="14">controller</text>
+          <text class="pj-lane" x="380" y="14">switches</text>
+          <text class="pj-lane" x="530" y="14">pumps</text>
+          <g class="pj-m"><rect x="0.5" y="30.5" width="119" height="43" rx="8"/>
+          <text class="pj-t" x="60.0" y="49" text-anchor="middle">piezo 1</text>
+          <text class="pj-s" x="60.0" y="65" text-anchor="middle">a mood button</text>
+          </g>
+          <path class="pj-arrow" d="M120 52.0 H156" marker-end="url(#pjc1-h)"/>
+          <g class="pj-m"><rect x="0.5" y="92.5" width="119" height="43" rx="8"/>
+          <text class="pj-t" x="60.0" y="111" text-anchor="middle">piezo 2</text>
+          <text class="pj-s" x="60.0" y="127" text-anchor="middle">a mood button</text>
+          </g>
+          <path class="pj-arrow" d="M120 114.0 H156" marker-end="url(#pjc1-h)"/>
+          <g class="pj-m"><rect x="0.5" y="154.5" width="119" height="43" rx="8"/>
+          <text class="pj-t" x="60.0" y="173" text-anchor="middle">piezo 3</text>
+          <text class="pj-s" x="60.0" y="189" text-anchor="middle">a mood button</text>
+          </g>
+          <path class="pj-arrow" d="M120 176.0 H156" marker-end="url(#pjc1-h)"/>
+          <g class="pj-you"><rect x="160.5" y="30.5" width="119" height="167" rx="8"/>
+          <text class="pj-t" x="220" y="112.0" text-anchor="middle">arduino</text><text class="pj-t" x="220" y="128.0" text-anchor="middle">uno</text>
+          </g>
+          <path class="pj-arrow" d="M280 52.0 H326" marker-end="url(#pjc1-h)"/>
+          <g class="pj-m"><rect x="330.5" y="30.5" width="99" height="43" rx="8"/>
+          <text class="pj-t" x="380.0" y="49" text-anchor="middle">relay 1</text>
+          <text class="pj-s" x="380.0" y="65" text-anchor="middle">hw-482</text>
+          </g>
+          <path class="pj-arrow" d="M430 52.0 H476" marker-end="url(#pjc1-h)"/>
+          <g class="pj-m"><rect x="480.5" y="30.5" width="99" height="43" rx="8"/>
+          <text class="pj-t" x="530.0" y="49" text-anchor="middle">pump 1</text>
+          <text class="pj-s" x="530.0" y="65" text-anchor="middle">juice</text>
+          </g>
+          <path class="pj-arrow" d="M280 114.0 H326" marker-end="url(#pjc1-h)"/>
+          <g class="pj-m"><rect x="330.5" y="92.5" width="99" height="43" rx="8"/>
+          <text class="pj-t" x="380.0" y="111" text-anchor="middle">relay 2</text>
+          <text class="pj-s" x="380.0" y="127" text-anchor="middle">hw-482</text>
+          </g>
+          <path class="pj-arrow" d="M430 114.0 H476" marker-end="url(#pjc1-h)"/>
+          <g class="pj-m"><rect x="480.5" y="92.5" width="99" height="43" rx="8"/>
+          <text class="pj-t" x="530.0" y="111" text-anchor="middle">pump 2</text>
+          <text class="pj-s" x="530.0" y="127" text-anchor="middle">juice</text>
+          </g>
+          <path class="pj-arrow" d="M280 176.0 H326" marker-end="url(#pjc1-h)"/>
+          <g class="pj-m"><rect x="330.5" y="154.5" width="99" height="43" rx="8"/>
+          <text class="pj-t" x="380.0" y="173" text-anchor="middle">relay 3</text>
+          <text class="pj-s" x="380.0" y="189" text-anchor="middle">hw-482</text>
+          </g>
+          <path class="pj-arrow" d="M430 176.0 H476" marker-end="url(#pjc1-h)"/>
+          <g class="pj-m"><rect x="480.5" y="154.5" width="99" height="43" rx="8"/>
+          <text class="pj-t" x="530.0" y="173" text-anchor="middle">pump 3</text>
+          <text class="pj-s" x="530.0" y="189" text-anchor="middle">juice</text>
+          </g>
+          <g class="pj-m"><rect x="160.5" y="240.5" width="119" height="43" rx="8"/>
+          <text class="pj-t" x="220.0" y="259" text-anchor="middle">supply 1</text>
+          <text class="pj-s" x="220.0" y="275" text-anchor="middle">for the arduino</text>
+          </g>
+          <path class="pj-pwr" d="M220 240 V198"/>
+          <g class="pj-m"><rect x="330.5" y="240.5" width="249" height="43" rx="8"/>
+          <text class="pj-t" x="455.0" y="259" text-anchor="middle">supply 2 · batteries</text>
+          <text class="pj-s" x="455.0" y="275" text-anchor="middle">aa ni-mh pack, for the pumps</text>
+          </g>
+          <path class="pj-pwr" d="M380 240 V198"/>
+          <path class="pj-pwr" d="M380 136 V154"/>
+          <path class="pj-pwr" d="M380 74 V92"/>
+          <path class="pj-pwr" d="M530 240 V198"/>
+          <path class="pj-pwr" d="M530 136 V154"/>
+          <path class="pj-pwr" d="M530 74 V92"/>
+          <text class="pj-lbl" x="374" y="228" text-anchor="end">+ to com</text>
+          <text class="pj-lbl" x="524" y="228" text-anchor="end">− return</text>
+        </svg>
+        <figcaption>the arduino and the pumps run on separate supplies. the relays sit between them.</figcaption>
+      </figure>
+
+      <p class="cs-sub">3 · testing v1</p>
+
+        <p>we tested it with dhruv and other folks.</p>
+
+      <div class="cs-split" style="--mw: 34%">
+        <div class="cs-split-text">
+        <p class="cs-sub">feedback we took</p>
+        <ul class="cs-steps cs-box is-key">
+          <li>the piezo did not work well. it does not have a big enough range to map values to, and its readings were poorly consistent, so we could not tell its bandwidth apart.</li>
+          <li>the pumps leaked juice, so we kept that in mind while building the next one.</li>
+          <li>the form needed work, with a better place for the cups.</li>
+          <li>people did not know when the machine was ready, so we added an led for feedback.</li>
+        </ul>
+        </div>
+        <figure class="fig">
+          <video src="Images/pourus/tested%20video.mp4" poster="Images/pourus/tested%20video-poster.webp" preload="metadata" class="cs-media-solo" width="464" height="832" autoplay muted loop playsinline
+            preload="metadata" aria-label="people trying the first machine"></video>
+        </figure>
+      </div>
+
+      <p class="cs-sub">4 · v2: the machine listens</p>
+
+      <p>v1 failed, so we built v2 as the better version. we replaced the three sensors with a sound module and a xylophone. you no longer pick a mood: how loud and how
+        fast you play decides what you get, so the mood is read objectively instead of chosen.</p>
+
+      <p>we went back to sketching: a new form, its size and layout, and how strength and gap would map to a juice.</p>
+
+      <figure class="fig">
+        <div class="cs-img-pair">
+          <img src="Images/pourus/pour-ras-3-form-ideas.svg" width="700" height="1080" loading="lazy" decoding="async" style="flex-grow: .648"
+            alt="four outer form ideas: an octagonal prism, a slanted machine with xylophone bars, an angled block and a zigzag box">
+          <img src="Images/pourus/pour-ras-1-body-and-dimensions.svg" width="660" height="1220" loading="lazy" decoding="async" style="flex-grow: .541"
+            alt="the body: isometric view, a cabinet section with pipes and cup, and a top view, 30 by 25 outside and 22 by 18 inside">
+        </div>
+      </figure>
+
+      <figure class="fig">
+        <div class="cs-img-pair">
+          <img src="Images/pourus/pour-ras-2-size-and-layout.svg" width="680" height="1140" loading="lazy" decoding="async" style="flex-grow: .596"
+            alt="size notes: 50 cm high, 27 cm broad, 24 cm wide; the xylophone on top, space for the sound sensor, bottles and pipes inside">
+          <img src="Images/pourus/pour-ras-5-strength-gap-and-dispenser.svg" width="860" height="1160" loading="lazy" decoding="async" style="flex-grow: .741"
+            alt="plank sizes, strength and gap ranges, the three-juice dispenser, and four combinations of strength and gap mapped to moods">
+        </div>
+        <figcaption>notebook pages for v2.</figcaption>
+      </figure>
+
+        <p>the sound module sits on a shelf just under the xylophone, wired down to the arduino and the relays.</p>
+
+      <figure class="fig">
+        <img src="Images/pourus/sensor%20module%20attached.webp" class="cs-media-solo" width="640" height="853" loading="lazy" decoding="async"
+          alt="the max9814 sound module taped to a cardboard shelf under the xylophone, with jumper wires running down to the arduino uno and two relay modules">
+        <figcaption>the sound module, attached under the xylophone.</figcaption>
+      </figure>
+
+      <p class="cs-sub">v2 circuit</p>
+      <p>the same relays and pumps as v1. the three piezos are replaced by one sound module, and an led shows when it is
+        listening.</p>
+      <figure class="fig pj-fig">
+        <svg class="pj-svg pj-circ" viewBox="0 0 580 285" role="img" aria-labelledby="pjc2-title">
+          <title id="pjc2-title">v2 circuit. the max9814 sound module goes into the arduino on pin a0, and the led comes out of pin d12. the arduino runs on supply 1. it switches three hw-482 relays on pins d7, d6 and d5 (cranberry, sparkling, orange). each relay switches one pump on supply 2, a pack of aa ni-mh batteries: plus goes through the relays, and the pumps return to minus.</title>
+          <defs><marker id="pjc2-h" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="pj-head"/></marker></defs>
+          <text class="pj-lane" x="60" y="14">in / out</text>
+          <text class="pj-lane" x="220" y="14">controller</text>
+          <text class="pj-lane" x="380" y="14">switches</text>
+          <text class="pj-lane" x="530" y="14">pumps</text>
+          <g class="pj-m"><rect x="0.5" y="30.5" width="119" height="43" rx="8"/>
+          <text class="pj-t" x="60.0" y="49" text-anchor="middle">sound module</text>
+          <text class="pj-s" x="60.0" y="65" text-anchor="middle">max9814</text>
+          </g>
+          <path class="pj-arrow" d="M120 52.0 H156" marker-end="url(#pjc2-h)"/>
+          <g class="pj-m"><rect x="0.5" y="154.5" width="119" height="43" rx="8"/>
+          <text class="pj-t" x="60.0" y="173" text-anchor="middle">led</text>
+          <text class="pj-s" x="60.0" y="189" text-anchor="middle">feedback</text>
+          </g>
+          <path class="pj-arrow" d="M160 176.0 H124" marker-end="url(#pjc2-h)"/>
+          <g class="pj-you"><rect x="160.5" y="30.5" width="119" height="167" rx="8"/>
+          <text class="pj-t" x="220" y="112.0" text-anchor="middle">arduino</text><text class="pj-t" x="220" y="128.0" text-anchor="middle">uno</text>
+          <text class="pj-lbl" x="168" y="56.0">a0</text><text class="pj-lbl" x="168" y="180.0">d12</text>
+          <text class="pj-lbl" x="272" y="56.0" text-anchor="end">d7</text>
+          <text class="pj-lbl" x="272" y="118.0" text-anchor="end">d6</text>
+          <text class="pj-lbl" x="272" y="180.0" text-anchor="end">d5</text>
+          </g>
+          <path class="pj-arrow" d="M280 52.0 H326" marker-end="url(#pjc2-h)"/>
+          <g class="pj-m"><rect x="330.5" y="30.5" width="99" height="43" rx="8"/>
+          <text class="pj-t" x="380.0" y="49" text-anchor="middle">relay 1</text>
+          <text class="pj-s" x="380.0" y="65" text-anchor="middle">hw-482</text>
+          </g>
+          <path class="pj-arrow" d="M430 52.0 H476" marker-end="url(#pjc2-h)"/>
+          <g class="pj-m"><rect x="480.5" y="30.5" width="99" height="43" rx="8"/>
+          <text class="pj-t" x="530.0" y="49" text-anchor="middle">pump 1</text>
+          <text class="pj-s" x="530.0" y="65" text-anchor="middle"><tspan class="pj-sad">cranberry</tspan></text>
+          </g>
+          <path class="pj-arrow" d="M280 114.0 H326" marker-end="url(#pjc2-h)"/>
+          <g class="pj-m"><rect x="330.5" y="92.5" width="99" height="43" rx="8"/>
+          <text class="pj-t" x="380.0" y="111" text-anchor="middle">relay 2</text>
+          <text class="pj-s" x="380.0" y="127" text-anchor="middle">hw-482</text>
+          </g>
+          <path class="pj-arrow" d="M430 114.0 H476" marker-end="url(#pjc2-h)"/>
+          <g class="pj-m"><rect x="480.5" y="92.5" width="99" height="43" rx="8"/>
+          <text class="pj-t" x="530.0" y="111" text-anchor="middle">pump 2</text>
+          <text class="pj-s" x="530.0" y="127" text-anchor="middle"><tspan class="pj-neutral">sparkling</tspan></text>
+          </g>
+          <path class="pj-arrow" d="M280 176.0 H326" marker-end="url(#pjc2-h)"/>
+          <g class="pj-m"><rect x="330.5" y="154.5" width="99" height="43" rx="8"/>
+          <text class="pj-t" x="380.0" y="173" text-anchor="middle">relay 3</text>
+          <text class="pj-s" x="380.0" y="189" text-anchor="middle">hw-482</text>
+          </g>
+          <path class="pj-arrow" d="M430 176.0 H476" marker-end="url(#pjc2-h)"/>
+          <g class="pj-m"><rect x="480.5" y="154.5" width="99" height="43" rx="8"/>
+          <text class="pj-t" x="530.0" y="173" text-anchor="middle">pump 3</text>
+          <text class="pj-s" x="530.0" y="189" text-anchor="middle"><tspan class="pj-happy">orange</tspan></text>
+          </g>
+          <g class="pj-m"><rect x="160.5" y="240.5" width="119" height="43" rx="8"/>
+          <text class="pj-t" x="220.0" y="259" text-anchor="middle">supply 1</text>
+          <text class="pj-s" x="220.0" y="275" text-anchor="middle">for the arduino</text>
+          </g>
+          <path class="pj-pwr" d="M220 240 V198"/>
+          <g class="pj-m"><rect x="330.5" y="240.5" width="249" height="43" rx="8"/>
+          <text class="pj-t" x="455.0" y="259" text-anchor="middle">supply 2 · batteries</text>
+          <text class="pj-s" x="455.0" y="275" text-anchor="middle">aa ni-mh pack, for the pumps</text>
+          </g>
+          <path class="pj-pwr" d="M380 240 V198"/>
+          <path class="pj-pwr" d="M380 136 V154"/>
+          <path class="pj-pwr" d="M380 74 V92"/>
+          <path class="pj-pwr" d="M530 240 V198"/>
+          <path class="pj-pwr" d="M530 136 V154"/>
+          <path class="pj-pwr" d="M530 74 V92"/>
+          <text class="pj-lbl" x="374" y="228" text-anchor="end">+ to com</text>
+          <text class="pj-lbl" x="524" y="228" text-anchor="end">− return</text>
+        </svg>
+        <figcaption>relay pins and juices from the v2 code. supply 2 runs one pump at a time.</figcaption>
+      </figure>
+
+      <figure class="fig">
+        <div class="cs-media-pair">
+          <img src="Images/pourus/build%20v2.webp" style="--ar: .75" width="960" height="1280" loading="lazy" decoding="async"
+            alt="the second version: a slanted mdf body with wooden xylophone bars on top and an led on the corner">
+          <img src="Images/pourus/xylophone.webp" style="--ar: 1.3333" width="1600" height="1200" loading="lazy" decoding="async"
+            alt="five wooden xylophone bars screwed onto the mdf top, over a slot for the sound module">
+        </div>
+        <figcaption>the new body, and the xylophone on top.</figcaption>
+      </figure>
+
+      <p class="cs-sub">updated user journey</p>
+      <figure class="fig pj-fig">
+        <svg class="pj-svg" viewBox="0 0 460 516" role="img" aria-labelledby="pju-title">
+          <title id="pju-title">updated user journey in 8 steps. user: 1, strike the xylophone. machine: 2, a loud first strike crosses the sound threshold; 3, the led lights up, ready for the rhythm. user: 4, play a rhythm for 5 seconds. machine: 5, the microphone hears the strikes; 6, reads how loud and how fast they are; 7, scores them as sad, neutral or happy; 8, the pumps pour the mix, one at a time.</title>
+          <defs><marker id="pj-h" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="pj-head"/></marker></defs>
+          <text class="pj-lane" x="75.0" y="14">user · 2 steps</text>
+          <text class="pj-lane" x="325.0" y="14">the machine · 6 steps</text>
+          <line class="pj-div" x1="170.0" y1="4" x2="170.0" y2="520"/>
+          <path class="pj-arrow" d="M150 57.0 H325.0 V93" marker-end="url(#pj-h)"/>
+          <path class="pj-arrow" d="M325.0 142 V155" marker-end="url(#pj-h)"/>
+          <path class="pj-arrow" d="M190 181.0 H75.0 V217" marker-end="url(#pj-h)"/>
+          <path class="pj-arrow" d="M150 243.0 H325.0 V279" marker-end="url(#pj-h)"/>
+          <path class="pj-arrow" d="M325.0 328 V341" marker-end="url(#pj-h)"/>
+          <path class="pj-arrow" d="M325.0 390 V403" marker-end="url(#pj-h)"/>
+          <path class="pj-arrow" d="M325.0 452 V465" marker-end="url(#pj-h)"/>
+          <g class="pj-you"><rect x="0.5" y="34.5" width="149" height="45" rx="8"/>
+          <text class="pj-n" x="12" y="61.5">1</text>
+          <text class="pj-t" x="30" y="53">strike the</text>
+          <text class="pj-t" x="30" y="69">xylophone</text>
+          </g>
+          <g class="pj-m"><rect x="190.5" y="96.5" width="269" height="45" rx="8"/>
+          <text class="pj-n" x="202" y="123.5">2</text>
+          <text class="pj-t" x="220" y="115">a loud first strike crosses</text>
+          <text class="pj-t" x="220" y="131">the sound threshold</text>
+          </g>
+          <g class="pj-m"><rect x="190.5" y="158.5" width="269" height="45" rx="8"/>
+          <text class="pj-n" x="202" y="185.5">3</text>
+          <text class="pj-t" x="220" y="177">the led lights up:</text>
+          <text class="pj-t" x="220" y="193">ready for the rhythm</text>
+          </g>
+          <g class="pj-you"><rect x="0.5" y="220.5" width="149" height="45" rx="8"/>
+          <text class="pj-n" x="12" y="247.5">4</text>
+          <text class="pj-t" x="30" y="239">play a rhythm</text>
+          <text class="pj-t" x="30" y="255">for 5 seconds</text>
+          </g>
+          <g class="pj-m"><rect x="190.5" y="282.5" width="269" height="45" rx="8"/>
+          <text class="pj-n" x="202" y="309.5">5</text>
+          <text class="pj-t" x="220" y="301">the microphone hears</text>
+          <text class="pj-t" x="220" y="317">the strikes</text>
+          </g>
+          <g class="pj-m"><rect x="190.5" y="344.5" width="269" height="45" rx="8"/>
+          <text class="pj-n" x="202" y="371.5">6</text>
+          <text class="pj-t" x="220" y="363">reads how loud and</text>
+          <text class="pj-t" x="220" y="379">how fast they are</text>
+          </g>
+          <g class="pj-m"><rect x="190.5" y="406.5" width="269" height="45" rx="8"/>
+          <text class="pj-n" x="202" y="433.5">7</text>
+          <text class="pj-t" x="220" y="425">scores them as sad,</text>
+          <text class="pj-t" x="220" y="441">neutral or happy</text>
+          </g>
+          <g class="pj-m"><rect x="190.5" y="468.5" width="269" height="45" rx="8"/>
+          <text class="pj-n" x="202" y="495.5">8</text>
+          <text class="pj-t" x="220" y="487">the pumps pour the mix,</text>
+          <text class="pj-t" x="220" y="503">one at a time</text>
+          </g>
+        </svg>
+        <figcaption>the user strikes, then plays; the machine does the other six steps and pours.</figcaption>
+      </figure>
+
+
+      <p class="cs-sub">the system</p>
+
+      <p>the v2 code works as a loop of four states. it sleeps until one loud strike wakes it, listens to the rhythm for
+        5 seconds, turns strength and speed into one score, and pours.</p>
+
+      <figure class="fig pj-fig">
+        <svg class="pj-svg pj-sys" viewBox="-34 0 494 392" role="img" aria-labelledby="pjs-title">
+          <title id="pjs-title">the v2 system in four states. 1 sleep: led off, waits for one loud strike; a peak over 400 wakes it. 2 listen for 5 seconds: led solid, counts each strike over 150 that is at least 200 ms after the last, and logs its strength and the gap. with 2 or more strikes it goes on; with fewer it goes back to sleep. 3 score: strength 130 to 225 and gap 560 to 200 ms each become 0 to 100; their average is the energy: under 47 sad, 47 to 59 neutral, 60 and over happy. 4 pour: led blinks, 5 runs of 1 second, one pump at a time, mood, other, mood, other, mood. then back to sleep.</title>
+          <defs><marker id="pjs-h" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" class="pj-head"/></marker></defs>
+          <path class="pj-arrow" d="M240 67 V95" marker-end="url(#pjs-h)"/>
+          <text class="pj-lbl" x="250" y="85">a peak over 400 wakes it</text>
+          <path class="pj-arrow" d="M240 177 V205" marker-end="url(#pjs-h)"/>
+          <text class="pj-lbl" x="250" y="195">2 or more strikes</text>
+          <path class="pj-arrow" d="M240 287 V315" marker-end="url(#pjs-h)"/>
+          <path class="pj-arrow pj-back" d="M40 358 H14 V36 H34" marker-end="url(#pjs-h)"/>
+          <path class="pj-arrow pj-back" d="M40 140 H14"/>
+          <text class="pj-lbl" x="10" y="144" text-anchor="end">fewer</text>
+          <text class="pj-lbl" x="10" y="362" text-anchor="end">done</text>
+          <g class="pj-you"><rect x="40.5" y="10.5" width="419" height="55" rx="8"/>
+          <text class="pj-n" x="52" y="32">1</text><text class="pj-t" x="70" y="32">sleep</text>
+          <text class="pj-s" x="70" y="52">led off. waits for one loud strike.</text></g>
+          <g class="pj-m"><rect x="40.5" y="98.5" width="419" height="77" rx="8"/>
+          <text class="pj-n" x="52" y="120">2</text><text class="pj-t" x="70" y="120">listen · 5 s</text>
+          <text class="pj-s" x="70" y="140">led solid. counts each strike over 150,</text>
+          <text class="pj-s" x="70" y="158">200 ms apart; logs its strength and gap.</text></g>
+          <g class="pj-m"><rect x="40.5" y="208.5" width="419" height="77" rx="8"/>
+          <text class="pj-n" x="52" y="230">3</text><text class="pj-t" x="70" y="230">score</text>
+          <text class="pj-s" x="70" y="250">strength and speed become 0–100 each;</text>
+          <text class="pj-s" x="70" y="268">average: <tspan class="pj-sad">&lt;47 sad</tspan>, <tspan class="pj-neutral">47–59 neutral</tspan>, <tspan class="pj-happy">60+ happy</tspan></text></g>
+          <g class="pj-m"><rect x="40.5" y="318.5" width="419" height="73" rx="8"/>
+          <text class="pj-n" x="52" y="340">4</text><text class="pj-t" x="70" y="340">pour</text>
+          <text class="pj-s" x="70" y="360">led blinks. 5 runs of 1 s, one pump at a time:</text>
+          <text class="pj-s" x="70" y="378">mood · other · mood · other · mood</text></g>
+        </svg>
+        <figcaption>mic on a0 · relays on pins 7, 6 and 5 · led on pin 12. after pouring it waits 2 s, so pump noise is not heard as a strike.</figcaption>
+      </figure>
+
+      <p>the heart of it is the score. loudness and gap each map to 0–100, and their average picks the mood:</p>
+
+      <pre class="cs-code"><code>// strength and speed, each scored 0–100:
+// harder hits and a faster rhythm score higher
+int sScore = constrain(map(s, 130, 225, 0, 100), 0, 100);
+int gScore = constrain(map(g, 560, 200, 0, 100), 0, 100);
+int energy = (sScore + gScore) / 2;
+
+// below 47 sad, 47–59 neutral, 60+ happy
+int m = energy &lt; 47 ? 0 : (energy &lt; 60 ? 1 : 2);
+pourMix(m);  // the mood's juice 3 times, the other two once</code></pre>
+
+      <p>the pour alternates pumps, so the same one never runs twice in a row and the drink comes out mixed, not in layers.
+        the pumps run one at a time, so the batteries never power two at once.</p>
+    </section>
+
+    <section class="cs-row" id="solution" data-nav="solution">
+      <h4 class="cs-head"><span class="cs-stamp">[solution]</span></h4>
+      <p class="cs-lead"><b>a juice vending machine that turns how you play a xylophone into a drink.</b></p>
+
+      <div class="cs-split" style="--mw: 40%">
+        <div class="cs-split-text">
+        <p>in the final version we made a better form, added an led and a better way of input. three flavours make 9
+          combinations, picked by the loudness and rhythm of your playing.</p>
+        <p class="cs-sub">the flavours</p>
+
+        <p>we decided the flavours on bitterness: orange is sweet and happy, sparkling water is neutral, and cranberry is
+          bitter and sad.</p>
+        </div>
+        <figure class="fig">
+          <video src="Images/pourus/final%20video.mp4" poster="Images/pourus/final%20video-poster.webp" preload="metadata" id="final-video" class="cs-media-solo" width="464" height="832" autoplay muted loop playsinline
+            preload="metadata" aria-label="the final machine: someone plays the xylophone and juice pours into the cup"></video>
+          <button type="button" class="cs-sound" data-for="final-video">[ sound on ]</button>
+        </figure>
+      </div>
+
+      <figure class="fig pm-fig">
+        <p class="pm-title">how you play picks the mix: soft and slow pours sad, hard and fast pours happy</p>
+        <ul class="pm-legend" aria-hidden="true"><li class="pm-key">pours per cup, in this order:</li><li><i class="pm-o"></i>orange</li><li><i class="pm-s"></i>sparkling water</li><li><i class="pm-c"></i>cranberry</li></ul>
+        <div class="pm-grid" role="table" aria-label="the 9 combinations: loudness by gap, each cell a mood and its mix of orange, sparkling water and cranberry">
+          <span class="pm-corner" aria-hidden="true"><i>loudness ↓</i><i>gap →</i></span>
+          <span class="pm-col" role="columnheader">slow</span>
+          <span class="pm-col" role="columnheader">medium</span>
+          <span class="pm-col" role="columnheader">fast</span>
+          <span class="pm-row" role="rowheader">soft</span>
+          <span class="pm-cell is-sad" role="cell"><b>sad</b><span class="pm-bar" aria-label="1 orange, 1 sparkling, 3 cranberry"><i class="pm-o" style="flex-grow:1"></i><i class="pm-s" style="flex-grow:1"></i><i class="pm-c" style="flex-grow:3"></i></span><small>1 · 1 · 3</small></span>
+          <span class="pm-cell is-sad" role="cell"><b>sad</b><span class="pm-bar" aria-label="1 orange, 1 sparkling, 3 cranberry"><i class="pm-o" style="flex-grow:1"></i><i class="pm-s" style="flex-grow:1"></i><i class="pm-c" style="flex-grow:3"></i></span><small>1 · 1 · 3</small></span>
+          <span class="pm-cell is-neutral" role="cell"><b>neutral</b><span class="pm-bar" aria-label="1 orange, 3 sparkling, 1 cranberry"><i class="pm-o" style="flex-grow:1"></i><i class="pm-s" style="flex-grow:3"></i><i class="pm-c" style="flex-grow:1"></i></span><small>1 · 3 · 1</small></span>
+          <span class="pm-row" role="rowheader">medium</span>
+          <span class="pm-cell is-sad" role="cell"><b>sad</b><span class="pm-bar" aria-label="1 orange, 1 sparkling, 3 cranberry"><i class="pm-o" style="flex-grow:1"></i><i class="pm-s" style="flex-grow:1"></i><i class="pm-c" style="flex-grow:3"></i></span><small>1 · 1 · 3</small></span>
+          <span class="pm-cell is-neutral" role="cell"><b>neutral</b><span class="pm-bar" aria-label="1 orange, 3 sparkling, 1 cranberry"><i class="pm-o" style="flex-grow:1"></i><i class="pm-s" style="flex-grow:3"></i><i class="pm-c" style="flex-grow:1"></i></span><small>1 · 3 · 1</small></span>
+          <span class="pm-cell is-happy" role="cell"><b>happy</b><span class="pm-bar" aria-label="3 orange, 1 sparkling, 1 cranberry"><i class="pm-o" style="flex-grow:3"></i><i class="pm-s" style="flex-grow:1"></i><i class="pm-c" style="flex-grow:1"></i></span><small>3 · 1 · 1</small></span>
+          <span class="pm-row" role="rowheader">hard</span>
+          <span class="pm-cell is-neutral" role="cell"><b>neutral</b><span class="pm-bar" aria-label="1 orange, 3 sparkling, 1 cranberry"><i class="pm-o" style="flex-grow:1"></i><i class="pm-s" style="flex-grow:3"></i><i class="pm-c" style="flex-grow:1"></i></span><small>1 · 3 · 1</small></span>
+          <span class="pm-cell is-happy" role="cell"><b>happy</b><span class="pm-bar" aria-label="3 orange, 1 sparkling, 1 cranberry"><i class="pm-o" style="flex-grow:3"></i><i class="pm-s" style="flex-grow:1"></i><i class="pm-c" style="flex-grow:1"></i></span><small>3 · 1 · 1</small></span>
+          <span class="pm-cell is-happy" role="cell"><b>happy</b><span class="pm-bar" aria-label="3 orange, 1 sparkling, 1 cranberry"><i class="pm-o" style="flex-grow:3"></i><i class="pm-s" style="flex-grow:1"></i><i class="pm-c" style="flex-grow:1"></i></span><small>3 · 1 · 1</small></span>
+        </div>
+      </figure>
+
+      <figure class="fig">
+        <ol class="pf-rail" aria-label="from one strike to one drink">
+          <li class="is-you"><b>strike</b><span>you strike hard; it wakes</span></li>
+          <li><b>light</b><span>the led turns on</span></li>
+          <li class="is-you"><b>play</b><span>you play a rhythm for 5 s</span></li>
+          <li><b>listen</b><span>the mic hears each strike</span></li>
+          <li><b>analyse</b><span>reads loudness and gap</span></li>
+          <li class="is-key"><b>match</b><span>one of 9 patterns: <i class="pf-happy">happy</i>, <i class="pf-neutral">neutral</i> or <i class="pf-sad">sad</i></span></li>
+          <li><b>pour</b><span>relays run the pumps</span></li>
+        </ol>
+      </figure>
+
+      <p class="cs-sub">components</p>
+
+      <figure class="fig">
+        <div class="cs-media-pair">
+          <img src="Images/pourus/inside%20view%201%20v2.webp" style="--ar: .75" width="1200" height="1600" loading="lazy" decoding="async"
+            alt="inside the box: the sound module on a shelf at the top, the arduino and relays below, a battery pack, and three bottles with tubes">
+          <img src="Images/pourus/inside%20view2%20v2.webp" style="--ar: .75" width="1200" height="1600" loading="lazy" decoding="async"
+            alt="close up: the arduino uno in its case, two relay modules beside it, and the battery pack underneath">
+        </div>
+      </figure>
+
+      <div class="viz-journey-wrap">
+      <table class="viz-journey pc-table">
+        <thead><tr><th scope="col">part</th><th scope="col">model</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">microphone module</th><td>max9814, with auto gain amplifier</td></tr>
+          <tr><th scope="row">microcontroller</th><td>arduino uno</td></tr>
+          <tr><th scope="row">relay module</th><td>hw-482, 5 v, one per pump</td></tr>
+          <tr><th scope="row">pump × 3</th><td>dc 3–6 v mini submersible water pump</td></tr>
+          <tr><th scope="row">batteries</th><td>envie aa 2800 mah ni-mh, rechargeable</td></tr>
+          <tr><th scope="row">led</th><td>one led on the corner</td></tr>
+          <tr><th scope="row">xylophone</th><td>wooden bars on the mdf top</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+    </section>
+
+    <section class="cs-row" id="outcome" data-nav="outcome">
+      <h4 class="cs-head"><span class="cs-stamp">[outcome]</span></h4>
+      <p class="cs-lead"><b>a machine where the sound senses your mood.</b></p>
+
+      <p>you don't make the choice. you play the role and it decides for you. the jury tested it many times, and
+        every time the flavours surprised them.</p>
+    </section>
+
+    <section class="cs-row" id="reflection" data-nav="reflection">
+      <h4 class="cs-head"><span class="cs-stamp">[reflection]</span></h4>
+
+      <p>i would like to improve the calibration of the sound with the juice, and explore more with the flavours.</p>
+    </section>
+
+    <nav class="cs-seq" aria-label="Case studies">
+      <a href="Zupto.html" class="project-button cs-seq-prev"><span class="link-arrow" aria-hidden="true">&lt; &lt;</span> Previous: Zupto</a>
+      <a href="LearningCommons.html" class="project-button cs-seq-next">Next: Navigating the learning commons <span class="link-arrow" aria-hidden="true">&gt; &gt;</span></a>
+    </nav>
+
+  </section>
+
+  <footer class="foot">
+    <span>Designed and developed by Nikhil Shah</span>
+    <span>theme is inspired by the game <a href="https://papersplea.se/" target="_blank" rel="noopener">Papers, Please</a></span>
+  </footer>
+  <script>
+    document.querySelectorAll('.cs-sound').forEach(function (btn) {
+      var v = document.getElementById(btn.dataset.for);
+      btn.addEventListener('click', function () {
+        v.muted = !v.muted;
+        if (!v.muted) v.play();
+        btn.textContent = v.muted ? '[ sound on ]' : '[ sound off ]';
+      });
+    });
+  </script>
+</body>
+
+</html>

@@ -8,60 +8,112 @@
   <meta name="description" content="Ministry of Misconduct: a p5.js web game that tests your moral compass. Case study by Nikhil Shah.">
   <link rel="icon" href="data:,">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MinistryofMisconduct</title>
+  <title>ministry of misconduct — nikhil shah</title>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="nikhil shah">
+  <meta property="og:title" content="ministry of misconduct — nikhil shah">
+  <meta property="og:description" content="Ministry of Misconduct: a p5.js web game that tests your moral compass. Case study by Nikhil Shah.">
+  <meta property="og:url" content="https://nikhilshahportfolio.github.io/Ministryofmisconduct.html">
+  <meta property="og:image" content="https://nikhilshahportfolio.github.io/Images/Ministryofmisconduct/Ministry-card-960.webp">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="Ministry of Misconduct case file cover">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400..700;1,400..700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,400..700;1,400..700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet"></noscript>
 </head>
 
 <body>
-  <section class="project-card-casestudy cs">
+  <section class="project-card-casestudy cs cs-typed">
     <div id="site-header"></div>
     <div class="cs-meta">
+      <p class="cs-stamp cs-wip">work in progress</p>
       <h3 class="cs-title">ministry of misconduct</h3>
-      <div class="cs-meta-info">
-        <span class="cs-small">march 2026</span>
-        <span class="cs-small">work in progress</span>
-      </div>
-      <div class="cs-meta-tags">
-        <span class="cs-tag">game</span>
-        <span class="cs-tag">p5js</span>
-        <span class="cs-tag">satire</span>
-      </div>
+      <dl class="cs-facts">
+        <dt>type</dt><dd>game · p5.js · satire</dd>
+        <dt>role</dt><dd>solo, graduation project</dd>
+        <dt>team</dt><dd>just me</dd>
+        <dt>time</dt><dd>march 2026 – present, work in progress</dd>
+        <dt>tools</dt><dd>p5.js <!-- TODO: any other tools? (figma, illustrator, procreate for the documents and stamps?) --></dd>
+      </dl>
     </div>
 
-    <section class="cs-row" data-nav="The game">
-      <h4 class="cs-head">the game</h4>
+    <section class="cs-row" id="problem" data-nav="problem">
+      <h4 class="cs-head"><span class="cs-stamp">[problem]</span></h4>
+      <p class="cs-lead"><b>what decision would you take with power, and at what cost?</b></p>
+
+      <p>A web game that examines your moral compass. You have the power to decide many outcomes: what decision will you
+        take, and at what cost? Every choice made here has consequences.</p>
+    </section>
+
+    <section class="cs-row" id="solution" data-nav="solution">
+      <h4 class="cs-head"><span class="cs-stamp">[solution]</span></h4>
+      <p class="cs-lead"><b>a dystopian document thriller: you are the corrupt minister, and you stamp or tear.</b></p>
+
+      <p class="cs-sub">the job</p>
+
+      <p>You are appointed as a government minister. After surveillance of the city, you have been found to be a somewhat
+        corrupt person.</p>
+
+      <p>You must choose which documents to work on and which to destroy. To keep the job, you have to maintain the
+        aura of corruption. You can either stamp a document or tear it to pieces.</p>
 
       <figure class="fig">
-        <iframe src="https://editor.p5js.org/nikhil.shah.sod23/full/o0WYAWuly" width="100%" height="500px"
-          style="border:none;"></iframe>
+        <svg class="viz-loop" viewBox="0 0 360 150" role="img" aria-label="one document, two choices: stamp it and work on it, or tear it to pieces and destroy it">
+          <defs>
+            <marker id="fork-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0 0 L8 4 L0 8 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <rect class="is-key" x="8" y="55" width="110" height="40"/>
+          <text class="is-key" x="63" y="80">a document</text>
+          <path d="M122 68 C 170 68, 190 30, 236 30" marker-end="url(#fork-arrow)"/>
+          <path d="M122 82 C 170 82, 190 120, 236 120" marker-end="url(#fork-arrow)"/>
+          <rect x="242" y="10" width="110" height="40"/>
+          <text x="297" y="35">stamp it</text>
+          <rect x="242" y="100" width="110" height="40"/>
+          <text x="297" y="125">tear it</text>
+          <text class="viz-loop-note" x="150" y="38">work on it</text>
+          <text class="viz-loop-note" x="150" y="122">destroy it</text>
+        </svg>
+        <figcaption>every document, the same choice.</figcaption>
+      </figure>
+
+      <!-- TODO: add 2–3 screenshots of the document / stamp screens here (.fig with a figcaption). -->
+    </section>
+
+    <section class="cs-row" id="build" data-nav="build">
+      <h4 class="cs-head"><span class="cs-stamp">[build]</span></h4>
+      <p class="cs-lead"><b>built in p5.js and playable in the browser, still a work in progress.</b></p>
+
+      <figure class="fig">
+        <iframe loading="lazy" src="https://editor.p5js.org/nikhil.shah.sod23/full/o0WYAWuly" width="100%" height="500px"
+          style="border:none;" title="ministry of misconduct, playable"></iframe>
         <figcaption>playable, still a work in progress.</figcaption>
       </figure>
 
       <p class="cs-mark">a dystopian document thriller</p>
+
+      <!-- TODO: add early sketches (paper sketches of the documents, desk and stamps) here. -->
     </section>
 
-    <section class="cs-row" data-nav="The job">
-      <h4 class="cs-head">the job</h4>
-
-      <p>You are appointed as a government minister – after surveilling the city, you have been found to be a somewhat
-        corrupt person. </p>
-
-      <p>You must choose which documents to work on and which to destroy. To be in the job, you have to maintain the
-        aura of corruption. You can either stamp a document or destroy it in pieces. </p>
+    <section class="cs-row" id="my-role" data-nav="my role">
+      <h4 class="cs-head"><span class="cs-stamp">[my role]</span></h4>
+      <p class="cs-lead"><b>solo: this is my graduation project.</b></p>
+      <!-- TODO: one line on what that covered (concept, writing, art, code) if you want it spelled out. -->
     </section>
 
     <nav class="cs-seq" aria-label="Case studies">
-      <a href="index.html" class="project-button cs-seq-prev"><span class="link-arrow" aria-hidden="true">&lt; &lt;</span> All work</a>
-      <a href="Gharjohumpichechhodaaye.html" class="project-button cs-seq-next">Next: <i>Ghar jo hum piche chhod aaye</i> <span class="link-arrow" aria-hidden="true">&gt; &gt;</span></a>
+      <a href="Gharjohumpichechhodaaye.html" class="project-button cs-seq-prev"><span class="link-arrow" aria-hidden="true">&lt; &lt;</span> Previous: <i>Ghar jo hum piche chhod aaye</i></a>
+      <a href="Zupto.html" class="project-button cs-seq-next">Next: Zupto <span class="link-arrow" aria-hidden="true">&gt; &gt;</span></a>
     </nav>
 
   </section>
 
   <footer class="foot">
-    <span>Designed and Developed by Nikhil shah</span>
+    <span>Designed and developed by Nikhil Shah</span>
     <span>theme is inspired by the game <a href="https://papersplea.se/" target="_blank" rel="noopener">Papers, Please</a></span>
   </footer>
 </body>
