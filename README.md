@@ -2,7 +2,7 @@
 
 portfolio of nikhil shah, interaction design student at anant national university, ahmedabad. projects on power, hierarchy and social systems.
 
-live: https://nikhilshahportfolio.github.io/
+live: https://nikhilshah.live/
 
 ## what's here
 

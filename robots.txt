@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /discarded/
+Disallow: /Rules/
+Disallow: /portfolio-dataviz-skill/
+
+Sitemap: https://nikhilshah.live/sitemap.xml
