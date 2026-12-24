@@ -2263,6 +2263,7 @@ body { counter-reset: sheet; }
 .viz-loop rect { fill: none; stroke: var(--ink); stroke-width: 1; }
 .viz-loop rect.is-key { fill: var(--dark); stroke: var(--dark); }
 .viz-loop path { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.viz-loop path.is-key { stroke-width: 2.2; }
 .viz-loop text { font-family: var(--font-type); font-size: 13px; fill: var(--ink); text-anchor: middle; }
 .viz-loop text.is-key { fill: var(--paper); }
 .viz-loop .viz-loop-note { font-size: 12px; fill: var(--ink-meta); }

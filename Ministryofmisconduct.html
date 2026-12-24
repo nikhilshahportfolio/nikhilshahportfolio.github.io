@@ -33,7 +33,7 @@
       <p class="cs-stamp cs-wip">work in progress</p>
       <h3 class="cs-title">ministry of misconduct</h3>
       <dl class="cs-facts">
-        <dt>type</dt><dd>game · p5.js · satire</dd>
+        <dt>type</dt><dd>game · p5.js · unity · satire</dd>
         <dt>role</dt><dd>solo, graduation project</dd>
         <dt>team</dt><dd>just me</dd>
         <dt>time</dt><dd>march 2026 – present, work in progress</dd>
@@ -58,28 +58,33 @@
       <p>You are appointed as a government minister. After surveillance of the city, you have been found to be a somewhat
         corrupt person.</p>
 
-      <p>You must choose which documents to work on and which to destroy. To keep the job, you have to maintain the
-        aura of corruption. You can either stamp a document or tear it to pieces.</p>
+      <p>You have three choices.</p>
 
       <figure class="fig">
-        <svg class="viz-loop" viewBox="0 0 360 150" role="img" aria-label="one document, two choices: stamp it and work on it, or tear it to pieces and destroy it">
+        <svg class="viz-loop" viewBox="0 0 360 220" role="img" aria-label="one document, three choices: stamp it and work on it, manipulate it and twist it, or tear it to pieces and destroy it. manipulating it is highlighted">
           <defs>
             <marker id="fork-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
               <path d="M0 0 L8 4 L0 8 z" fill="currentColor"/>
             </marker>
+            <marker id="fork-arrow-key" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto">
+              <path d="M0 0 L8 4 L0 8 z" fill="currentColor"/>
+            </marker>
           </defs>
-          <rect class="is-key" x="8" y="55" width="110" height="40"/>
-          <text class="is-key" x="63" y="80">a document</text>
-          <path d="M122 68 C 170 68, 190 30, 236 30" marker-end="url(#fork-arrow)"/>
-          <path d="M122 82 C 170 82, 190 120, 236 120" marker-end="url(#fork-arrow)"/>
+          <rect class="is-key" x="8" y="90" width="110" height="40"/>
+          <text class="is-key" x="63" y="115">a document</text>
+          <path d="M122 103 C 170 103, 190 30, 236 30" marker-end="url(#fork-arrow)"/>
+          <path class="is-key" d="M122 110 L 234 110" marker-end="url(#fork-arrow-key)"/>
+          <path d="M122 117 C 170 117, 190 190, 236 190" marker-end="url(#fork-arrow)"/>
           <rect x="242" y="10" width="110" height="40"/>
           <text x="297" y="35">stamp it</text>
-          <rect x="242" y="100" width="110" height="40"/>
-          <text x="297" y="125">tear it</text>
+          <rect class="is-key" x="236" y="88" width="122" height="44"/>
+          <text class="is-key viz-loop-mid" x="297" y="115">manipulate it</text>
+          <rect x="242" y="170" width="110" height="40"/>
+          <text x="297" y="195">tear it</text>
           <text class="viz-loop-note" x="150" y="38">work on it</text>
-          <text class="viz-loop-note" x="150" y="122">destroy it</text>
+          <text class="viz-loop-note viz-loop-mid" x="196" y="101">twist it</text>
+          <text class="viz-loop-note" x="150" y="186">destroy it</text>
         </svg>
-        <figcaption>every document, the same choice.</figcaption>
       </figure>
 
       <!-- TODO: add 2–3 screenshots of the document / stamp screens here (.fig with a figcaption). -->
@@ -87,15 +92,35 @@
 
     <section class="cs-row" id="build" data-nav="build">
       <h4 class="cs-head"><span class="cs-stamp">[build]</span></h4>
-      <p class="cs-lead"><b>built in p5.js and playable in the browser, still a work in progress.</b></p>
+      <p class="cs-lead"><b>from a p5.js sketch to a playable prototype of the mechanics.</b></p>
+
+      <p class="cs-sub">01 · initial ideation in p5.js</p>
+
+      <p>The first version was a p5.js sketch to try the idea out: a document on the desk, and the choice to stamp it or
+        tear it.</p>
 
       <figure class="fig">
-        <iframe loading="lazy" src="https://editor.p5js.org/nikhil.shah.sod23/full/o0WYAWuly" width="100%" height="500px"
-          style="border:none;" title="ministry of misconduct, playable"></iframe>
-        <figcaption>playable, still a work in progress.</figcaption>
+        <a href="https://editor.p5js.org/nikhil.shah.sod23/full/o0WYAWuly" target="_blank" rel="noopener">
+          <img src="Images/Ministryofmisconduct/p5-sketch-960.webp"
+            srcset="Images/Ministryofmisconduct/p5-sketch-960.webp 960w, Images/Ministryofmisconduct/p5-sketch-1600.webp 1600w"
+            sizes="(max-width: 960px) 100vw, 960px" style="width:100%;" width="1600" height="733" loading="lazy" decoding="async"
+            alt="the first p5.js sketch: document names in red on a black screen, bars for censorship, civic, frauds, discrimination and transparency, and a corruption level meter. Opens the sketch in the p5.js editor">
+        </a>
+        <figcaption>the first sketch. it opens in the p5.js editor in a new tab.</figcaption>
       </figure>
 
-      <p class="cs-mark">a dystopian document thriller</p>
+      <a href="https://editor.p5js.org/nikhil.shah.sod23/full/o0WYAWuly" target="_blank" rel="noopener" class="project-button">Open the p5.js sketch <span class="link-arrow" aria-hidden="true">&gt; &gt;</span></a>
+
+      <p class="cs-sub">02 · playable prototype of the mechanics</p>
+
+      <p>The new prototype makes the mechanics playable: stamping, tearing, and the consequences each choice sets off.</p>
+
+      <figure class="fig">
+        <iframe src="https://player.vimeo.com/video/1257812280?dnt=1" loading="lazy" style="width:100%;height:auto;"
+          allow="autoplay; fullscreen; picture-in-picture" allowfullscreen
+          title="ministry of misconduct, playable prototype of the mechanics"></iframe>
+      </figure>
+
 
       <!-- TODO: add early sketches (paper sketches of the documents, desk and stamps) here. -->
     </section>
