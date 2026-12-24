@@ -1,0 +1,388 @@
+/* ///windows xp skin///
+   every yellow sheet becomes an xp window on an xp desktop.
+   remove the xp.css link + xp.js script from a page to get the old look back. */
+
+:root {
+    --xp-font: Tahoma, "Segoe UI", Verdana, sans-serif;
+    --xp-frame: #0831d9;
+    --xp-frame-off: #7a96df;
+    --xp-title: linear-gradient(180deg, #0997ff 0%, #0053ee 8%, #0050ee 40%, #06f 88%, #06f 93%, #005bff 95%, #003dd7 96%, #003dd7 100%);
+    --xp-title-off: linear-gradient(180deg, #a5bfef 0%, #7b9de6 10%, #7a9ae4 60%, #8aa8ea 100%);
+    --xp-bar-h: 30px;
+    --xp-task-h: 34px;
+}
+
+/* ---- desktop wallpaper: xp.js picks one from Images/xp/walls each visit, phones get a smaller copy ---- */
+body {
+    background: #4d8ee6;
+    padding-bottom: calc(var(--xp-task-h) + 10px);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: #4d8ee6 var(--xp-wall, none) center / cover no-repeat;
+}
+
+@media (max-width: 700px) {
+    body::before { background-image: var(--xp-wall-sm, none); }
+}
+
+/* ---- the window: frame around each sheet, the sheet stays the paper inside ---- */
+.paper,
+.project-card,
+.project-card-casestudy {
+    position: relative;
+    border: 3px solid var(--xp-frame);
+    border-top: 0;
+    border-radius: 8px 8px 0 0;
+    padding-top: calc(var(--xp-bar-h) + 6px);
+    margin-top: 40px;
+    box-shadow: 3px 4px 14px rgba(0, 0, 30, .35);
+    /* title bar is painted here first, so there is no flash before xp.js adds its text */
+    background-image: var(--xp-title);
+    background-size: 100% var(--xp-bar-h);
+    background-repeat: no-repeat;
+    touch-action: manipulation;
+}
+
+.xp-off { border-color: var(--xp-frame-off); background-image: var(--xp-title-off); }
+
+.xp-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--xp-bar-h);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 4px 0 7px;
+    border-radius: 7px 7px 0 0;
+    background: var(--xp-title);
+    color: #fff;
+    font: 700 13px/1 var(--xp-font);
+    text-shadow: 1px 1px #0f1089;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: default;
+}
+.xp-off .xp-bar { background: var(--xp-title-off); text-shadow: none; color: #d8e4f8; }
+
+.xp-bar img { width: 16px; height: 16px; flex: none; }
+.xp-bar-title {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: .2px;
+}
+
+.xp-btn {
+    flex: none;
+    position: relative;
+    width: 21px;
+    height: 21px;
+    padding: 0;
+    border: 1px solid #fff;
+    border-radius: 3px;
+    background: radial-gradient(circle at 70% 75%, #0a46d8 0%, #2d75f5 45%, #5d9bff 100%);
+    box-shadow: inset -1px -1px 1px rgba(0, 0, 60, .35);
+    cursor: pointer;
+}
+.xp-btn:hover { filter: brightness(1.15); }
+.xp-btn:active { filter: brightness(.85); }
+.xp-btn:focus-visible { outline: 2px dotted #fff; outline-offset: 1px; }
+.xp-btn::before,
+.xp-btn::after { content: ""; position: absolute; background: #fff; }
+.xp-min::before { left: 5px; bottom: 4px; width: 7px; height: 3px; }
+.xp-max::before { inset: 4px; background: none; border: 1px solid #fff; border-top-width: 3px; }
+.xp-max::after { display: none; }
+.xp-close { background: radial-gradient(circle at 70% 75%, #b8320f 0%, #e2603d 50%, #f39a7c 100%); }
+.xp-close::before,
+.xp-close::after { left: 9px; top: 3px; width: 2px; height: 13px; transform: rotate(45deg); }
+.xp-close::after { transform: rotate(-45deg); }
+.xp-off .xp-btn { opacity: .75; }
+
+/* window states */
+.xp-hidden { display: none !important; }
+.xp-zoomed { max-width: none !important; margin-left: 10px !important; margin-right: 10px !important; translate: none !important; }
+.xp-dragging { box-shadow: 6px 10px 28px rgba(0, 0, 30, .45); }
+.xp-dragging .xp-bar { cursor: grabbing; }
+
+@media (pointer: fine) and (min-width: 700px) {
+    .xp-bar { cursor: grab; }
+}
+
+/* ---- desktop icons (right side: the left edge belongs to the section labels) ---- */
+.xp-icons {
+    position: fixed;
+    top: 16px;
+    right: 10px;
+    z-index: 1;
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.xp-icons a {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    width: 76px;
+    padding: 4px 2px;
+    color: #fff;
+    font: 11px/1.25 var(--xp-font);
+    text-align: center;
+    text-decoration: none;
+    text-shadow: 1px 1px 2px #000;
+}
+.xp-icons svg { width: 34px; height: 34px; filter: drop-shadow(1px 2px 1px rgba(0, 0, 0, .35)); }
+.xp-icons a:hover span,
+.xp-icons a:focus-visible span { background: #316ac5; outline: 1px dotted #fff; }
+.xp-icons a:focus-visible { outline: none; }
+
+/* icons only where there is room beside the windows */
+@media (max-width: 1060px) { .xp-icons { display: none; } }
+
+/* ---- taskbar ---- */
+.xp-task {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    height: var(--xp-task-h);
+    display: flex;
+    align-items: stretch;
+    background: linear-gradient(180deg, #1f2f86 0%, #3165c4 3%, #3682e5 6%, #4490e6 10%, #3883e5 12%, #2b71e0 15%, #2663da 18%, #235bd6 20%, #2258d5 23%, #2157d6 38%, #245ddb 54%, #2562df 86%, #245fdc 89%, #2158d4 92%, #1d4ec0 95%, #1941a5 98%);
+    font: 12px/1 var(--xp-font);
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.xp-start {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 18px 0 10px;
+    border: 0;
+    border-radius: 0 12px 12px 0;
+    background: radial-gradient(circle at 50% 120%, #3c9a3c 0%, #3c8f3c 25%, #4bb04b 60%, #79d279 100%);
+    box-shadow: inset -3px 0 4px rgba(0, 0, 0, .25), inset 0 1px 2px rgba(255, 255, 255, .5);
+    color: #fff;
+    font: italic 700 17px/1 "Trebuchet MS", var(--xp-font);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, .55);
+    cursor: pointer;
+}
+.xp-start img { width: 20px; height: 20px; filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, .4)); }
+.xp-start:hover { filter: brightness(1.1); }
+.xp-start[aria-expanded="true"] { filter: brightness(.88); }
+
+.xp-tasks {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: 3px;
+    padding: 3px 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.xp-tasks::-webkit-scrollbar { display: none; }
+
+.xp-tab {
+    flex: 0 1 160px;
+    min-width: 44px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 8px;
+    border: 1px solid #1c3fa3;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #4b95f8, #3c81f3 50%, #3a7cee);
+    box-shadow: inset 1px 1px 1px rgba(255, 255, 255, .3);
+    color: #fff;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.xp-tab img { width: 16px; height: 16px; flex: none; }
+.xp-tab span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.xp-tab:hover { filter: brightness(1.1); }
+.xp-tab.is-on { background: #1e52b7; box-shadow: inset 1px 1px 2px rgba(0, 0, 0, .45); }
+
+.xp-tray {
+    flex: none;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    border-left: 1px solid #1042af;
+    background: linear-gradient(180deg, #0c59b9 0%, #139ee9 6%, #18b5f2 10%, #139beb 14%, #1290e8 19%, #0d8dea 63%, #0d9ff1 81%, #0f9eed 88%, #119be9 91%, #1392e2 94%, #137ed7 97%, #095bc9 100%);
+    box-shadow: inset 1px 0 1px #18bbff;
+    color: #fff;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* ---- start menu ---- */
+.xp-menu {
+    position: fixed;
+    left: 0;
+    bottom: var(--xp-task-h);
+    z-index: 60;
+    width: min(300px, 92vw);
+    max-height: calc(100vh - var(--xp-task-h) - 10px);
+    max-height: calc(100dvh - var(--xp-task-h) - 10px);
+    display: flex;
+    flex-direction: column;
+    border: 2px solid #1c4fc4;
+    border-bottom: 0;
+    border-radius: 8px 8px 0 0;
+    background: #fff;
+    box-shadow: 3px -2px 12px rgba(0, 0, 0, .4);
+    font: 12px/1.2 var(--xp-font);
+    overflow: hidden;
+}
+.xp-menu[hidden] { display: none; }
+
+.xp-menu-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: linear-gradient(180deg, #1868ce, #0e60cb 12%, #0e60cb 80%, #0b4fb0);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, .5);
+}
+.xp-menu-head img {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    border: 2px solid #fff;
+    border-radius: 4px;
+    background: #d6e5fb;
+}
+
+.xp-menu ul { list-style: none; margin: 0; padding: 6px 0; overflow-y: auto; }
+.xp-menu li.xp-sep { height: 1px; margin: 5px 10px; background: linear-gradient(90deg, transparent, #c3c8d6, transparent); }
+.xp-menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px;
+    color: #000;
+    text-decoration: none;
+}
+.xp-menu a svg { width: 22px; height: 22px; flex: none; }
+.xp-menu a:hover,
+.xp-menu a:focus-visible { background: #316ac5; color: #fff; outline: none; }
+.xp-menu a[aria-current="page"] { font-weight: 700; }
+
+.xp-menu-foot {
+    padding: 6px 10px;
+    background: linear-gradient(180deg, #4282d6, #3b75d0 60%, #2f63c2);
+    color: #fff;
+    font-size: 11px;
+    text-align: right;
+}
+
+/* ---- things already on the page that sit on the desktop now ---- */
+.foot { color: #fff; text-shadow: 1px 1px 2px rgba(0, 0, 0, .7); }
+.scroll-btns { bottom: calc(var(--xp-task-h) + 14px); }
+.side-nav a.side-nav-link { color: rgba(255, 255, 255, .8); text-shadow: 1px 1px 2px rgba(0, 0, 0, .7); }
+.side-nav a.side-nav-link.is-active { color: #fff; font-weight: 700; }
+
+/* ---- phones: windows fill the width, no dragging, bigger buttons ---- */
+@media (max-width: 699px) {
+    .paper,
+    .project-card,
+    .project-card-casestudy {
+        margin-left: 6px;
+        margin-right: 6px;
+        margin-top: 14px;
+        translate: none !important;
+    }
+    .xp-btn { width: 26px; height: 26px; }
+    .xp-min::before { left: 7px; bottom: 6px; width: 9px; }
+    .xp-close::before,
+    .xp-close::after { left: 11px; top: 4px; height: 16px; }
+    .xp-max { display: none; }
+    .xp-start { padding-right: 14px; font-size: 15px; }
+    .xp-tab { flex-basis: 44px; }
+    .xp-tab span { display: none; }
+    .scroll-btns { bottom: calc(var(--xp-task-h) + 10px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .xp-menu:not([hidden]) { animation: xp-rise .14s ease-out; }
+    @keyframes xp-rise { from { transform: translateY(8px); opacity: 0; } }
+}
+
+/* ---- home is a desktop: no page scroll, windows overlap and scroll inside ---- */
+.xp-desk,
+.xp-desk body { height: 100%; overflow: hidden; }
+.xp-desk body { padding-bottom: 0; }
+.xp-desk .side-nav,
+.xp-desk .nav-heading::before,
+.xp-desk .foot { display: none; }
+
+.xp-desk .paper,
+.xp-desk .project-card {
+    position: fixed;
+    left: var(--x, 16px);
+    top: var(--y, 10px);
+    /* the window is the size of the paper: 550 wide, as tall as its page, never taller than the screen */
+    --max-h: calc(100dvh - var(--xp-task-h) - 12px);
+    width: 556px;
+    max-width: calc(100vw - 24px);
+    height: auto;
+    max-height: var(--max-h);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.xp-desk .paper { min-height: min(600px, var(--max-h)); }
+.xp-desk .project-card { min-height: min(680px, var(--max-h)); }
+.xp-desk .xp-bar { position: relative; flex: none; }
+.xp-desk .xp-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 45px 28px;
+}
+.xp-desk .xp-zoomed {
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: calc(100% - var(--xp-task-h)) !important;
+    margin: 0 !important;
+    border-radius: 0;
+}
+
+@media (max-width: 699px), (pointer: coarse) {
+    .xp-desk .paper,
+    .xp-desk .project-card {
+        left: 4px;
+        top: 4px;
+        width: calc(100% - 8px);
+        max-width: none;
+        height: calc(100% - var(--xp-task-h) - 8px);
+        min-height: 0;
+        max-height: none;
+        margin: 0;
+    }
+    .xp-desk .xp-body { padding: 0 20px 24px; }
+    /* the tabs are the way between windows here, so they keep their names */
+    .xp-desk .xp-tab { flex: 0 0 auto; max-width: 150px; }
+    .xp-desk .xp-tab span { display: inline; }
+}
