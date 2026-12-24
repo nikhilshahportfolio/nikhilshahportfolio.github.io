@@ -1,6 +1,0 @@
-{
-    "liveServer.settings.port": 6055,
-    "html.format.wrapLineLength": 0,
-    "html.format.wrapAttributes": "auto",
-    "[html]": { "editor.formatOnSave": false }
-}

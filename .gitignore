@@ -1,0 +1,10 @@
+# local-only: not part of the website
+.claude/
+.vscode/
+.impeccable/
+Rules/
+portfolio-dataviz-skill/
+discarded/
+DESIGN.md
+PRODUCT.md
+aechlabs.js
