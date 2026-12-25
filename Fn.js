@@ -308,3 +308,16 @@ setInterval(updateClock, 1000);
   window.addEventListener('resize', update);
   update();
 })();
+
+// looping clips on the case studies: a clip only downloads and plays while it is on screen,
+// so a page with many videos doesn't fetch them all up front
+(function lazyClips() {
+  const clips = document.querySelectorAll('video[data-autoplay]');
+  if (!clips.length) return;
+  const play = v => { v.muted = true; v.play().catch(() => {}); };
+  if (!('IntersectionObserver' in window)) { clips.forEach(play); return; }
+  const io = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+    if (isIntersecting) play(target); else target.pause();
+  }), { rootMargin: '300px 0px' });   // start a little before it scrolls in
+  clips.forEach(v => io.observe(v));
+})();
