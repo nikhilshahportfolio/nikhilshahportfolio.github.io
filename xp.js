@@ -2,18 +2,8 @@
 // turns every yellow sheet into a draggable xp window, and adds desktop icons,
 // a taskbar and a start menu. remove this script + Styles/xp.css to undo.
 (function xp() {
-  // ---- wallpaper: a new one each visit, never the same as last visit, kept while you move between pages ----
-  const WALLS = ['bliss', 'fish', 'mountain', 'stonehenge', 'autumn', 'island', 'desert'];
-  const store = (box, val) => { try { return val ? box.setItem('xp-wall', val) : box.getItem('xp-wall'); } catch { return null; } };
-  let wall = store(sessionStorage);
-  if (!WALLS.includes(wall)) {
-    const last = store(localStorage);
-    const pool = WALLS.filter((w) => w !== last);
-    wall = pool[Math.floor(Math.random() * pool.length)];
-    store(sessionStorage, wall);
-    store(localStorage, wall);
-  }
-  const wallUrl = (size) => `url("${new URL(`Images/xp/walls/${wall}-${size}.webp`, location.href).href}")`;
+  // ---- wallpaper: a beach photo, phones get a smaller portrait crop ----
+  const wallUrl = (size) => `url("${new URL(`Images/xp/walls/beach-${size}.webp`, location.href).href}")`;
   document.documentElement.style.setProperty('--xp-wall', wallUrl('lg'));
   document.documentElement.style.setProperty('--xp-wall-sm', wallUrl('sm'));
 
@@ -33,6 +23,7 @@
     folder: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 7h10l3 3h15v17H2z" fill="#e8b93c"/><path d="M2 12h28v15H2z" fill="#fcd462"/><path d="M2 12h28v2H2z" fill="#fff3b8"/></svg>',
     doc: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h13l6 6v20H7z" fill="#fff" stroke="#6b84b8"/><path d="M20 3v6h6" fill="#dbe6f8" stroke="#6b84b8"/><path d="M10 14h12M10 18h12M10 22h9" stroke="#7d9bd8" stroke-width="1.5"/></svg>',
     mail: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="2" fill="#fff" stroke="#6b84b8"/><path d="M3 9l13 9 13-9" fill="none" stroke="#3a6fd8" stroke-width="2"/></svg>',
+    linkedin: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="4" fill="#0a66c2" stroke="#084d92"/><circle cx="10.5" cy="10" r="2.1" fill="#fff"/><rect x="8.7" y="13.5" width="3.6" height="10.5" fill="#fff"/><path d="M15 13.5h3.4v1.6c.6-1 1.9-1.9 3.8-1.9 3 0 4 1.9 4 4.9V24h-3.6v-5.2c0-1.5-.4-2.5-1.8-2.5s-2.2 1-2.2 2.6V24H15z" fill="#fff"/></svg>',
     globe: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#3d95e8"/><path d="M9 9c3 1 4 4 7 4s2 4-1 5-3 4-1 7c-5-1-9-6-9-9 0-3 2-6 4-7zM20 6c3 1 5 3 6 6-2 0-4-1-5-3s-2-2-1-3z" fill="#58b84a"/><circle cx="16" cy="16" r="13" fill="none" stroke="#1d5bb8"/></svg>',
     lab: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 3h8M13 3v9L5 26a2 2 0 0 0 2 3h18a2 2 0 0 0 2-3l-8-14V3" fill="#e4f1ff" stroke="#4a6ea8" stroke-width="1.5"/><path d="M8 22h16l2 4a1 1 0 0 1-1 2H7a1 1 0 0 1-1-2z" fill="#4cc069"/></svg>',
   };
@@ -188,6 +179,7 @@
     ['aechlabs.html', 'aech labs', svg.lab],
     ['https://www.are.na/aech', 'are.na', svg.globe],
     [resume, 'resume', svg.doc],
+    ['https://www.linkedin.com/in/nikhil-shah-a37551202/', 'linkedin', svg.linkedin],
     ['mailto:shahniku2004@gmail.com', 'e-mail', svg.mail],
   ];
   const icons = document.createElement('ul');
@@ -284,4 +276,79 @@
   };
   tick();
   setInterval(tick, 30000);
+  // ---- the colour head sits on the id photo inside a dotted outline of its shape; a tap sends it
+  //      bouncing round the desktop like a dvd logo ----
+  const photo = document.querySelector('.intro .id-photo');
+  if (photo) {
+    const headImg = '<img src="Images/Me_head.webp" alt="" width="300" height="330" draggable="false">';
+    const outline = '52.00,113.70 37.89,113.74 32.00,112.76 23.79,109.37 17.35,104.00 12.63,97.99 7.34,88.42 4.37,85.26 2.74,82.39 -0.88,72.63 -1.88,58.32 -3.65,55.37 -4.08,53.47 -3.84,44.21 -0.01,30.95 4.54,21.26 10.16,13.26 17.89,5.88 26.86,0.42 36.42,-2.89 45.47,-4.05 58.53,-4.01 68.84,-2.23 78.32,1.43 87.79,7.53 95.06,14.53 99.38,22.11 102.85,32.63 104.04,43.37 103.76,56.63 102.11,65.74 100.11,72.00 97.68,77.56 94.11,84.16 89.63,90.95 89.33,99.16 88.72,101.05 79.16,109.04 66.32,109.67 58.11,112.56 52.00,113.70';
+    const head = document.createElement('button');
+    head.type = 'button';
+    head.className = 'me-head';
+    head.setAttribute('aria-label', 'tap my head to send it bouncing around the desktop');
+    head.innerHTML = headImg + `<svg viewBox="0 0 100 110" aria-hidden="true"><polygon class="me-dots-dark" points="${outline}"/><polygon class="me-dots" points="${outline}"/></svg>`;
+    photo.appendChild(head);
+
+    let ball = null, raf = 0;
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const taskH = () => document.querySelector('.xp-task')?.offsetHeight || 0;
+
+    const send = () => {
+      const r = head.getBoundingClientRect();
+      ball = document.createElement('button');
+      ball.type = 'button';
+      ball.className = 'me-bounce';
+      ball.setAttribute('aria-label', 'tap to put my head back');
+      ball.innerHTML = headImg;
+      ball.style.width = r.width + 'px';
+      document.body.appendChild(ball);
+      head.classList.add('is-gone');
+      head.setAttribute('aria-hidden', 'true');
+      head.tabIndex = -1;
+
+      let x = r.left, y = r.top;
+      const speed = still.matches ? 70 : 150;          // px a second
+      let vx = speed * (Math.random() < .5 ? -1 : 1), vy = -speed;
+      let last = performance.now();
+      const step = (now) => {
+        const dt = Math.min((now - last) / 1000, .05);
+        last = now;
+        const w = ball.offsetWidth, h = ball.offsetHeight;
+        const maxX = innerWidth - w, maxY = innerHeight - taskH() - h;
+        x += vx * dt; y += vy * dt;
+        if (x <= 0)    { x = 0;    vx =  Math.abs(vx); }
+        if (x >= maxX) { x = maxX; vx = -Math.abs(vx); }
+        if (y <= 0)    { y = 0;    vy =  Math.abs(vy); }
+        if (y >= maxY) { y = maxY; vy = -Math.abs(vy); }
+        ball.style.transform = `translate(${x}px, ${y}px)`;
+        raf = requestAnimationFrame(step);
+      };
+      ball.style.transform = `translate(${x}px, ${y}px)`;
+      raf = requestAnimationFrame(step);
+      ball.addEventListener('click', bringBack);
+      ball.focus({ preventScroll: true });
+    };
+
+    const bringBack = () => {
+      cancelAnimationFrame(raf);
+      const b = ball; ball = null;
+      const r = head.getBoundingClientRect();
+      b.classList.add('is-home');
+      b.style.transform = `translate(${r.left}px, ${r.top}px)`;
+      let landed = false;
+      const done = () => {
+        if (landed) return;
+        landed = true;
+        b.remove();
+        head.classList.remove('is-gone');
+        head.removeAttribute('aria-hidden');
+        head.tabIndex = 0;
+        head.focus({ preventScroll: true });
+      };
+      if (still.matches) done(); else { b.addEventListener('transitionend', done, { once: true }); setTimeout(done, 700); }
+    };
+
+    head.addEventListener('click', () => { if (!ball) send(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && ball) bringBack(); });
+  }
 })();
