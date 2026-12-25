@@ -152,9 +152,9 @@
 
       <figure class="fig">
         <div class="cs-media-pair">
-          <video src="Images/pourus/failedstepper.mp4" poster="Images/pourus/failedstepper-poster.webp" preload="metadata" style="--ar: .5583" width="1072" height="1920" autoplay muted loop playsinline
+          <video src="Images/pourus/failedstepper.mp4" poster="Images/pourus/failedstepper-poster.webp" preload="none" style="--ar: .5583" width="1072" height="1920" data-autoplay muted loop playsinline
             preload="metadata" aria-label="the first mechanism: a motor and lid that could not hold the water"></video>
-          <video src="Images/pourus/pumpproto.mp4" poster="Images/pourus/pumpproto-poster.webp" preload="metadata" style="--ar: .5577" width="464" height="832" autoplay muted loop playsinline
+          <video src="Images/pourus/pumpproto.mp4" poster="Images/pourus/pumpproto-poster.webp" preload="none" style="--ar: .5577" width="464" height="832" data-autoplay muted loop playsinline
             preload="metadata" aria-label="the pump prototype pumping water through a tube"></video>
         </div>
         <figcaption>left: the motor and lid that leaked. right: the pump prototype that worked.</figcaption>
@@ -167,7 +167,7 @@
         <div class="cs-media-pair">
           <img src="Images/pourus/phase%201%20image.webp" style="--ar: .75" width="960" height="1280" loading="lazy" decoding="async"
             alt="the phase 1 rig: a pump in a taped-up cup inside a white frame, a tube running down, and an arduino and relay on the table">
-          <video src="Images/pourus/phase%201%20video.mp4" poster="Images/pourus/phase%201%20video-poster.webp" preload="metadata" style="--ar: .5625" width="576" height="1024" autoplay muted loop playsinline
+          <video src="Images/pourus/phase%201%20video.mp4" poster="Images/pourus/phase%201%20video-poster.webp" preload="none" style="--ar: .5625" width="576" height="1024" data-autoplay muted loop playsinline
             preload="metadata" aria-label="the phase 1 rig pouring"></video>
         </div>
         <figcaption>arduino → relay → pump: one sensor, one pump.</figcaption>
@@ -179,7 +179,7 @@
 
       <figure class="fig">
         <div class="cs-media-pair">
-          <video src="Images/pourus/threerelay.mp4" poster="Images/pourus/threerelay-poster.webp" preload="metadata" style="--ar: .5577" width="464" height="832" autoplay muted loop playsinline
+          <video src="Images/pourus/threerelay.mp4" poster="Images/pourus/threerelay-poster.webp" preload="none" style="--ar: .5577" width="464" height="832" data-autoplay muted loop playsinline
             preload="metadata" aria-label="three relays switching three pumps in turn"></video>
           <img src="Images/pourus/wiring%20the%20relays.webp" style="--ar: .75" width="1200" height="1600" loading="lazy" decoding="async"
             alt="hands joining wires in front of three bottles, with tubes running out of them">
@@ -280,7 +280,7 @@
         </ul>
         </div>
         <figure class="fig">
-          <video src="Images/pourus/tested%20video.mp4" poster="Images/pourus/tested%20video-poster.webp" preload="metadata" class="cs-media-solo" width="464" height="832" autoplay muted loop playsinline
+          <video src="Images/pourus/tested%20video.mp4" poster="Images/pourus/tested%20video-poster.webp" preload="none" class="cs-media-solo" width="464" height="832" data-autoplay muted loop playsinline
             preload="metadata" aria-label="people trying the first machine"></video>
         </figure>
       </div>
@@ -535,7 +535,7 @@ pourMix(m);  // the mood's juice 3 times, the other two once</code></pre>
           bitter and sad.</p>
         </div>
         <figure class="fig">
-          <video src="Images/pourus/final%20video.mp4" poster="Images/pourus/final%20video-poster.webp" preload="metadata" id="final-video" class="cs-media-solo" width="464" height="832" autoplay muted loop playsinline
+          <video src="Images/pourus/final%20video.mp4" poster="Images/pourus/final%20video-poster.webp" preload="none" id="final-video" class="cs-media-solo" width="464" height="832" data-autoplay muted loop playsinline
             preload="metadata" aria-label="the final machine: someone plays the xylophone and juice pours into the cup"></video>
           <button type="button" class="cs-sound" data-for="final-video">[ sound on ]</button>
         </figure>
@@ -627,7 +627,6 @@ pourMix(m);  // the mood's juice 3 times, the other two once</code></pre>
 
   <footer class="foot">
     <span>Designed and developed by Nikhil Shah</span>
-    <span>theme is inspired by the game <a href="https://papersplea.se/" target="_blank" rel="noopener">Papers, Please</a></span>
   </footer>
   <script>
     document.querySelectorAll('.cs-sound').forEach(function (btn) {

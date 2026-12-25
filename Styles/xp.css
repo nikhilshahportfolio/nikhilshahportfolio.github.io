@@ -80,6 +80,9 @@ body::before {
     overflow: hidden;
     text-overflow: ellipsis;
     letter-spacing: .2px;
+    /* line-height 1 + overflow hidden clips descenders (p, g, y) */
+    line-height: 1.35;
+    padding-bottom: 1px;
 }
 
 .xp-btn {
@@ -285,14 +288,6 @@ body::before {
 .xp-menu a:focus-visible { background: #316ac5; color: #fff; outline: none; }
 .xp-menu a[aria-current="page"] { font-weight: 700; }
 
-.xp-menu-foot {
-    padding: 6px 10px;
-    background: linear-gradient(180deg, #4282d6, #3b75d0 60%, #2f63c2);
-    color: #fff;
-    font-size: 11px;
-    text-align: right;
-}
-
 /* ---- things already on the page that sit on the desktop now ---- */
 .foot { color: #fff; text-shadow: 1px 1px 2px rgba(0, 0, 0, .7); }
 .scroll-btns { bottom: calc(var(--xp-task-h) + 14px); }
@@ -319,6 +314,10 @@ body::before {
     .xp-tab span { display: none; }
     .scroll-btns { bottom: calc(var(--xp-task-h) + 10px); }
 }
+
+/* phones (xp.js adds .xp-phone): no taskbar, the page scrolls like the classic site */
+.xp-phone body { padding-bottom: 0; }
+.xp-phone .scroll-btns { bottom: 12px; }
 
 @media (prefers-reduced-motion: no-preference) {
     .xp-menu:not([hidden]) { animation: xp-rise .14s ease-out; }

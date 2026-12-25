@@ -15,8 +15,11 @@
   const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   const onHome = page === 'index.html' || page === '';
   const pageName = document.title.split(' — ')[0];
+  // phones keep the xp look but scroll like the classic site: sheets stack, no desktop, no taskbar
+  const phone = matchMedia('(max-width: 699px)').matches;
+  if (phone) document.documentElement.classList.add('xp-phone');
   // home is a desktop: the page does not scroll, every window scrolls inside itself
-  const desk = onHome;
+  const desk = onHome && !phone;
   if (desk) document.documentElement.classList.add('xp-desk');
 
   const svg = {
@@ -42,6 +45,8 @@
       <button type="button" class="xp-btn xp-max" aria-label="maximise ${title}"></button>
       <button type="button" class="xp-btn xp-close" aria-label="close ${title}"></button>`;
     bar.querySelector('.xp-bar-title').textContent = title;
+    // no taskbar on phones to bring a window back, so only a case study keeps its close (back home)
+    if (phone) bar.querySelectorAll(sheets.length === 1 && !onHome ? '.xp-min, .xp-max' : '.xp-btn').forEach(b => b.remove());
     if (desk) {
       const body = document.createElement('div');
       body.className = 'xp-body';
@@ -51,9 +56,9 @@
     el.prepend(bar);
 
     const w = { el, bar, title, x: 0, y: 0, tab: null };
-    bar.querySelector('.xp-min').addEventListener('click', () => hide(w));
-    bar.querySelector('.xp-max').addEventListener('click', () => zoom(w));
-    bar.querySelector('.xp-close').addEventListener('click', () => {
+    bar.querySelector('.xp-min')?.addEventListener('click', () => hide(w));
+    bar.querySelector('.xp-max')?.addEventListener('click', () => zoom(w));
+    bar.querySelector('.xp-close')?.addEventListener('click', () => {
       // a case study is one window: closing it goes back to the desktop (home)
       if (sheets.length === 1 && !onHome) location.href = 'index.html';
       else hide(w);
@@ -78,7 +83,7 @@
 
   function hide(w) {
     w.el.classList.add('xp-hidden');
-    w.tab.classList.remove('is-on');
+    w.tab?.classList.remove('is-on');
   }
 
   function show(w) {
@@ -222,10 +227,10 @@
       ${item(['https://www.are.na/aech', 'are.na'], svg.globe)}
       ${item([resume, 'resume'], svg.doc)}
       ${item(['mailto:shahniku2004@gmail.com', 'shahniku2004@gmail.com'], svg.mail)}
-    </ul>
-    <div class="xp-menu-foot">interaction designer</div>`;
+    </ul>`;
 
-  // ---- taskbar ----
+  // ---- taskbar (not on phones: there the page just scrolls) ----
+  if (!phone) {
   const task = document.createElement('div');
   task.className = 'xp-task';
   task.innerHTML = `
@@ -276,6 +281,7 @@
   };
   tick();
   setInterval(tick, 30000);
+  }
   // ---- the colour head sits on the id photo inside a dotted outline of its shape; a tap sends it
   //      bouncing round the desktop like a dvd logo ----
   const photo = document.querySelector('.intro .id-photo');
