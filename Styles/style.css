@@ -1602,7 +1602,7 @@ body.lab-locked {
 .project-button, .back-button, .lab-link { font-size: 13px; }
 .contact-button { font-size: 14px; }
 .lx-name { font-size: 13px; text-wrap: balance; }
-.cs-small.lx-intro { color: inherit; max-width: 62ch; }
+.cs-small.lx-intro { color: inherit; max-width: 62ch; line-height: 1.45; }
 .side-nav a { font-size: 10px; }
 
 @media (max-width: 480px) {
